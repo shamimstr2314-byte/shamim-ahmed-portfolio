@@ -12,6 +12,10 @@ Redesigned personal portfolio and founder headquarters for **Shamim Ahmed**, cra
   - **Archive Composition Ring Chart:** Animated SVG donut toggling between **All** (30 items) and **Lab** (8 entries).
   - **Six-Stage Horizon Trajectory Curve:** Smooth SVG Bézier path drawn on load with interactive stage scrubbing.
   - **Quote Library by Theme:** Ranked horizontal bar chart that filters and scrolls directly to matching quotes.
+  - **Ecosystem Connection Map:** 3-column curved-path flow diagram linking `5 Core Values → 7 Ventures → 8 Vision Lab concepts` with upstream/downstream brass pathway tracing.
+  - **20-Year Horizon Drafting Ruler:** Scrubbable timeline cursor (drag, touch, or arrow keys) interpolating maturity index and milestones from origin to Year +20.
+  - **Opt-in Generative Soundscape (Web Audio API):** Zero-download ambient `Fmaj9 → Dm9 → Bbmaj7 → Csus2` pad with procedural stereo reverb, section-aware rain & felt-piano crossfade, live 4-bar equalizer, tactile micro-foley, and `M` mute toggle.
+  - **Editorial Choreography:** First-visit `SA` monogram hairline curtain, `1px` brass scroll progress bar, desktop marginalia chapter rail, scroll-drawn trajectory curve, hero outbound signal pulses, focus dimming, and ink-settle reader animations.
 - **Live-site fixes applied:**
   - Solid opaque **Index** navigation overlay and **Search (`⌘K`)** modal (zero background bleed-through).
   - Reconciled counts (`7` published brands, `6` roadmap projects at `53%` average completion, `9` literary works, `8` Vision Lab entries, `18` quotes, `6` journal essays).

@@ -1453,6 +1453,424 @@
     }
     .fade-area.in { opacity: 1; }
 
+    /* =====================================================================
+       SIGNATURE EDITION — Scroll Progress, Curtain, Soundscape, Chapter Rail,
+       Connection Map, 20-Year Drafting Ruler & Ink-Settle Reader
+       ===================================================================== */
+    /* 1px Brass scroll progress hairline under sticky header */
+    .scroll-progress {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      height: 1px;
+      z-index: 41;
+      pointer-events: none;
+      background: transparent;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 100%;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* Architectural opening curtain (650ms max, first visit per session) */
+    .intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--bg-deep);
+      display: grid;
+      place-items: center;
+      transition: opacity 420ms var(--ease), visibility 420ms var(--ease);
+      cursor: pointer;
+    }
+    .intro-curtain.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-mark-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .intro-rect {
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      animation: traceRect 540ms var(--ease) forwards;
+    }
+    .intro-text {
+      opacity: 0;
+      transform: translateY(4px);
+      animation: fadeMark 380ms var(--ease) 180ms forwards;
+    }
+    .intro-caption {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeMark 360ms var(--ease) 240ms forwards;
+    }
+    @keyframes traceRect {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeMark {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Soundscape header button + live hairline equalizer */
+    .sound-btn {
+      gap: 8px;
+    }
+    .sound-btn.active {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 14px;
+    }
+    .eq-bar {
+      width: 2px;
+      height: 3px;
+      border-radius: 1px;
+      background-color: currentColor;
+      transition: height 90ms linear;
+    }
+    .sound-label { display: none; }
+    @media (min-width: 1120px) {
+      .sound-label { display: inline; }
+    }
+
+    /* Discreet bottom-right sound dock (visible ONLY while Sound is ON) */
+    .sound-dock {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 45;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-float);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+    }
+    .sound-dock.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .dock-mode {
+      height: 28px;
+      padding-inline: 10px;
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .dock-mode:hover { color: var(--text); background-color: var(--surface-raised); }
+    .dock-mode.active {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    /* Desktop marginalia chapter rail */
+    .chapter-rail {
+      display: none;
+    }
+    @media (min-width: 1380px) {
+      .chapter-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 35;
+      }
+      .rail-tick {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-muted);
+        padding: 3px 0;
+        transition: color 160ms var(--ease);
+      }
+      .rail-line {
+        width: 12px;
+        height: 1px;
+        background-color: var(--border-strong);
+        transition: width 220ms var(--ease), background-color 180ms var(--ease);
+      }
+      .rail-lbl {
+        opacity: 0;
+        transform: translateX(4px);
+        transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+        pointer-events: none;
+      }
+      .rail-tick:hover .rail-lbl,
+      .rail-tick.active .rail-lbl {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .rail-tick.active {
+        color: var(--accent);
+      }
+      .rail-tick.active .rail-line {
+        width: 24px;
+        background-color: var(--accent);
+      }
+    }
+
+    /* Upgraded Constellation focus dimming + parallax */
+    .orbit-node, .orbit-spoke {
+      transition: opacity 220ms var(--ease), stroke 220ms var(--ease);
+    }
+    .orbit-dim { opacity: 0.22; }
+    .constellation-svg {
+      transition: transform 240ms var(--ease);
+      will-change: transform;
+    }
+
+    /* Row 3 Full-width flagship graph cards */
+    .data-grid-full {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .data-grid-full > * { min-width: 0; }
+
+    /* Ecosystem Connection Map (Values -> Ventures -> Vision Lab) */
+    .conn-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .conn-svg {
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      display: block;
+    }
+    .conn-path {
+      fill: none;
+      stroke: var(--border-strong);
+      stroke-width: 1.25;
+      transition: stroke 200ms var(--ease), opacity 200ms var(--ease), stroke-width 200ms var(--ease);
+    }
+    .conn-path.lit {
+      stroke: var(--accent);
+      stroke-width: 2;
+      opacity: 1;
+    }
+    .conn-path.dim {
+      opacity: 0.12;
+    }
+    .conn-node {
+      cursor: pointer;
+      transition: opacity 200ms var(--ease);
+    }
+    .conn-node.dim { opacity: 0.30; }
+    .conn-node rect {
+      transition: stroke 180ms var(--ease), fill 180ms var(--ease);
+    }
+    .conn-node.lit rect {
+      stroke: var(--accent);
+      fill: var(--surface-raised);
+    }
+
+    /* Subtle themed scrollbars on horizontal SVG wrappers */
+    .conn-wrap, .line-chart-wrap {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .conn-wrap::-webkit-scrollbar,
+    .line-chart-wrap::-webkit-scrollbar { height: 6px; }
+    .conn-wrap::-webkit-scrollbar-track,
+    .line-chart-wrap::-webkit-scrollbar-track { background: transparent; }
+    .conn-wrap::-webkit-scrollbar-thumb,
+    .line-chart-wrap::-webkit-scrollbar-thumb {
+      background-color: var(--border-strong);
+      border-radius: 3px;
+    }
+
+    /* Interactive 20-Year Horizon Drafting Ruler */
+    .ruler-stage {
+      position: relative;
+      padding: 16px 0 8px;
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+    .ruler-track {
+      position: relative;
+      height: 112px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      overflow: visible;
+    }
+    .ruler-inner {
+      position: absolute;
+      inset: 0 14px;
+    }
+    .ruler-ticks {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: block;
+    }
+    .ruler-scale {
+      position: absolute;
+      top: 9px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1;
+      color: var(--text-muted);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .ruler-scale span {
+      background-color: var(--bg);
+      padding-inline: 4px;
+      border-radius: 3px;
+    }
+    .ruler-pins {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ruler-pin {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1.5px solid var(--accent);
+      transform: translate(-50%, -50%);
+    }
+    .ruler-cursor {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: var(--accent);
+      pointer-events: none;
+      transform: translateX(0);
+    }
+    .ruler-cursor::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: -4px;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background-color: var(--accent);
+      transform: rotate(45deg);
+    }
+    .ruler-readout {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+    @media (min-width: 768px) {
+      .ruler-readout {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 20px;
+      }
+    }
+    .ruler-year {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--accent);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .ruler-score {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      white-space: nowrap;
+      text-align: center;
+    }
+    .ruler-hint {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Ink-settle literary reader stagger */
+    .ink-line {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: inkSettle 460ms var(--ease) forwards;
+    }
+    @keyframes inkSettle {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* View Transitions smooth card morphing */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 220ms;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .filter-swap-in {
+      animation: filterFade 260ms var(--ease) both;
+    }
+    @keyframes filterFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1462,10 +1880,22 @@
       .reveal { opacity: 1; transform: none; }
       .bar-fill, .rank-fill { transform: scaleX(1) !important; }
       .fade-area { opacity: 1; }
+      .intro-curtain { display: none !important; }
+      .ink-line { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
+  <!-- Architectural opening curtain (650ms max, first visit per session) -->
+  <div id="introCurtain" class="intro-curtain" aria-hidden="true">
+    <div class="intro-mark-wrap">
+      <svg width="76" height="76" viewBox="0 0 76 76" fill="none">
+        <rect class="intro-rect" x="3" y="3" width="70" height="70" rx="14" stroke="var(--accent)" stroke-width="1.5"></rect>
+        <text class="intro-text" x="38" y="45" text-anchor="middle" font-family="var(--font-display)" font-size="28" fill="var(--text)">SA</text>
+      </svg>
+      <div class="intro-caption">Shamim Ahmed · Digital headquarters</div>
+    </div>
+  </div>
   <!-- =====================================================================
        HEADER
        ===================================================================== -->
@@ -1487,6 +1917,15 @@
       </nav>
 
       <div class="header-actions">
+        <button id="soundToggle" class="icon-btn sound-btn" type="button" aria-label="Toggle ambient soundscape" aria-pressed="false" title="Ambient soundscape (M)">
+          <span class="eq-bars" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+          <span id="soundLabel" class="sound-label">Sound</span>
+        </button>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
           <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -1511,6 +1950,22 @@
     </div>
   </header>
 
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scrollBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Quiet desktop marginalia chapter rail -->
+  <aside id="chapterRail" class="chapter-rail" aria-label="Chapter index">
+    <a href="#top" class="rail-tick active" data-sec="top"><span class="rail-lbl">HQ</span><span class="rail-line"></span></a>
+    <a href="#metrics" class="rail-tick" data-sec="metrics"><span class="rail-lbl">Data</span><span class="rail-line"></span></a>
+    <a href="#brands" class="rail-tick" data-sec="brands"><span class="rail-lbl">Brands</span><span class="rail-line"></span></a>
+    <a href="#about" class="rail-tick" data-sec="about"><span class="rail-lbl">About</span><span class="rail-line"></span></a>
+    <a href="#vision-lab" class="rail-tick" data-sec="vision-lab"><span class="rail-lbl">Lab</span><span class="rail-line"></span></a>
+    <a href="#library" class="rail-tick" data-sec="library"><span class="rail-lbl">Library</span><span class="rail-line"></span></a>
+    <a href="#journal" class="rail-tick" data-sec="journal"><span class="rail-lbl">Journal</span><span class="rail-line"></span></a>
+    <a href="#contact" class="rail-tick" data-sec="contact"><span class="rail-lbl">Contact</span><span class="rail-line"></span></a>
+  </aside>
+
   <main id="top">
     <!-- ===================================================================
          HERO — Asymmetric Split + Interactive Motion-Graphic Constellation
@@ -1521,6 +1976,7 @@
           <div class="hero-meta">
             <span class="eyebrow-tick">01</span>
             <span>Founder · Entrepreneur · Author</span>
+            <span id="atmosphereChip" style="color:var(--accent);">· Study edition</span>
           </div>
           <h1 class="hero-title">Shamim Ahmed</h1>
           <p class="hero-lead">
@@ -1569,8 +2025,9 @@
                 <text x="532" y="232" text-anchor="end">East</text>
                 <text x="280" y="458" text-anchor="middle">20+ year ecosystem orbit</text>
               </g>
-              <!-- Dynamic spokes & orbital nodes rendered via JS -->
+              <!-- Dynamic spokes, outbound brass pulses & orbital nodes rendered via JS -->
               <g id="orbitSpokes"></g>
+              <g id="orbitPulses"></g>
               <g id="orbitNodes"></g>
               <!-- Center HQ node -->
               <g id="orbitCenter" style="cursor:pointer;">
@@ -1714,6 +2171,64 @@
               <span class="mono" style="font-size:12px; color:var(--accent);">Top: Vision & Purpose</span>
             </div>
             <div id="quoteRankList" class="rank-list"></div>
+          </div>
+        </div>
+
+        <!-- Row 3: Flagship Interactive Motion Graphs -->
+        <div class="data-grid-full">
+          <!-- Graph 5: Ecosystem Connection Map (Core values -> Ventures -> Vision lab) -->
+          <div class="card reveal">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Ecosystem connection map</h3>
+                <p class="panel-caption">How 5 core values flow into 7 live ventures and 8 Vision Lab concepts · hover or select any node</p>
+              </div>
+              <button id="connReset" type="button" class="filter-btn">Show all pathways</button>
+            </div>
+            <div class="conn-wrap">
+              <svg id="connectionSvg" class="conn-svg" viewBox="0 0 920 380" role="img" aria-label="Curved flow diagram connecting core values to seven ventures and eight Vision Lab concepts"></svg>
+            </div>
+            <div class="chart-readout" id="connReadout">
+              <span class="cr-stage" id="connTag">All pathways</span>
+              <span class="cr-title" id="connTitle">Values → Ventures → Future concepts</span>
+              <span class="cr-desc" id="connDesc">Hover or tap any node across the three columns to trace its exact connections in brushed brass</span>
+            </div>
+          </div>
+
+          <!-- Graph 6: Interactive 20-Year Horizon Drafting Ruler -->
+          <div class="card reveal">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">20-year horizon drafting ruler</h3>
+                <p class="panel-caption">Drag the brass cursor or press ← / → keys to scrub from founding idea to the twenty-year horizon</p>
+              </div>
+              <span class="mono" style="font-size:12px; color:var(--accent);">Scrubbable timeline</span>
+            </div>
+            <div id="rulerStage" class="ruler-stage" tabindex="0" role="slider" aria-label="20-year horizon timeline scrubber" aria-valuemin="0" aria-valuemax="20" aria-valuenow="10">
+              <div class="ruler-track">
+                <div class="ruler-inner">
+                  <svg id="rulerSvg" class="ruler-ticks" viewBox="0 0 1000 112" preserveAspectRatio="none"></svg>
+                  <div class="ruler-scale" aria-hidden="true">
+                    <span>Y0</span><span>Y5</span><span>Y10</span><span>Y15</span><span>Y20</span>
+                  </div>
+                  <div id="rulerPins" class="ruler-pins" aria-hidden="true"></div>
+                  <div id="rulerCursor" class="ruler-cursor"></div>
+                </div>
+              </div>
+              <div class="ruler-hint">
+                <span>Origin</span>
+                <span>Present HQ</span>
+                <span>+20y horizon</span>
+              </div>
+            </div>
+            <div class="ruler-readout">
+              <div id="rulerYear" class="ruler-year">Year 10</div>
+              <div>
+                <div id="rulerTitle" style="font-size:15px; font-weight:500; color:var(--text);">Today · A living headquarters</div>
+                <div id="rulerDesc" style="font-size:13px; color:var(--text-secondary); margin-top:2px;">A single home where brands, writings, ideas, and future projects live and grow together</div>
+              </div>
+              <div id="rulerScore" class="ruler-score">82 / 100 index</div>
+            </div>
           </div>
         </div>
       </div>
@@ -2074,6 +2589,15 @@
     </div>
   </div>
 
+  <!-- Discreet bottom-right soundscape dock (opens only while Sound is active) -->
+  <div id="soundDock" class="sound-dock" role="region" aria-label="Soundscape controls">
+    <span class="mono" style="font-size:12px; color:var(--text-muted); padding-inline:4px;">Audio</span>
+    <button type="button" class="dock-mode active" data-sound-mode="auto">Auto</button>
+    <button type="button" class="dock-mode" data-sound-mode="study">Study</button>
+    <button type="button" class="dock-mode" data-sound-mode="rain">Rain & piano</button>
+    <button type="button" class="dock-mode" id="soundDockMute" aria-label="Mute sound">Off</button>
+  </div>
+
   <script>
     /* =====================================================================
        REAL DATA — Extracted verbatim from shamim-ahmed-website.vercel.app
@@ -2259,16 +2783,20 @@
        Gentle, poised orbital rotation + interactive hover/click readout
        ===================================================================== */
     const spokesG = document.getElementById('orbitSpokes');
+    const pulsesG = document.getElementById('orbitPulses');
     const nodesG = document.getElementById('orbitNodes');
+    const constSvg = document.getElementById('constellationSvg');
     const ctDot = document.getElementById('ctDot');
     const ctTitle = document.getElementById('ctTitle');
     const ctDesc = document.getElementById('ctDesc');
     const ctMetric = document.getElementById('ctMetric');
     const toggleOrbitBtn = document.getElementById('toggleOrbit');
     const CX = 280, CY = 238;
-    let orbitPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let orbitPaused = prefersReduced;
     let orbitOffset = 0;
     let selectedBrandId = null;
+    const nodeCoords = {};
 
     if (orbitPaused) toggleOrbitBtn.textContent = 'Resume motion';
 
@@ -2286,20 +2814,48 @@
       ctMetric.textContent = b.progress !== null ? b.progress + '% roadmap' : 'Live';
     }
 
+    function setOrbitFocus(activeId) {
+      BRANDS.forEach((b) => {
+        const g = nodesG.querySelector(`g[data-id="${b.id}"]`);
+        const line = spokesG.querySelector(`line[data-id="${b.id}"]`);
+        if (!activeId) {
+          g && g.classList.remove('orbit-dim');
+          line && line.classList.remove('orbit-dim');
+        } else if (b.id === activeId) {
+          g && g.classList.remove('orbit-dim');
+          line && line.classList.remove('orbit-dim');
+        } else {
+          g && g.classList.add('orbit-dim');
+          line && line.classList.add('orbit-dim');
+        }
+      });
+    }
+
     function createOrbitSVG() {
       spokesG.innerHTML = '';
+      pulsesG.innerHTML = '';
       nodesG.innerHTML = '';
-      BRANDS.forEach((b) => {
+      BRANDS.forEach((b, i) => {
         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
         line.setAttribute('data-id', b.id);
+        line.setAttribute('class', 'orbit-spoke');
         line.setAttribute('x1', CX);
         line.setAttribute('y1', CY);
         line.setAttribute('stroke', 'var(--border-strong)');
         line.setAttribute('stroke-width', '1');
         spokesG.appendChild(line);
 
+        // Outbound brass signal pulse dot
+        const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        pulse.setAttribute('data-pulse-idx', i);
+        pulse.setAttribute('r', '2.4');
+        pulse.setAttribute('fill', 'var(--accent)');
+        pulse.setAttribute('opacity', '0');
+        pulsesG.appendChild(pulse);
+
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         g.setAttribute('data-id', b.id);
+        g.setAttribute('class', 'orbit-node');
         g.setAttribute('role', 'button');
         g.setAttribute('tabindex', '0');
         g.setAttribute('aria-label', b.name + ', ' + b.sector);
@@ -2344,13 +2900,16 @@
           halo.setAttribute('stroke', 'var(--accent-border)');
           dot.setAttribute('stroke', 'var(--accent)');
           line.setAttribute('stroke', 'var(--accent)');
+          setOrbitFocus(b.id);
           setConstellationReadout(b);
+          if (window.soundEngine) window.soundEngine.playTick();
         };
         const leave = () => {
           selectedBrandId = null;
           halo.setAttribute('stroke', 'transparent');
           dot.setAttribute('stroke', b.id === 'companio' || b.id === 'proxygo' ? 'var(--accent)' : 'var(--border-strong)');
           line.setAttribute('stroke', 'var(--border-strong)');
+          setOrbitFocus(null);
           setConstellationReadout(null);
         };
         g.addEventListener('mouseenter', enter);
@@ -2373,6 +2932,7 @@
         const rad = ((baseAngle + orbitOffset) * Math.PI) / 180;
         const x = CX + Math.cos(rad) * r;
         const y = CY + Math.sin(rad) * (r * 0.88);
+        nodeCoords[b.id] = { x, y };
         const line = spokesG.querySelector(`line[data-id="${b.id}"]`);
         const g = nodesG.querySelector(`g[data-id="${b.id}"]`);
         if (line) { line.setAttribute('x2', x.toFixed(1)); line.setAttribute('y2', y.toFixed(1)); }
@@ -2380,14 +2940,51 @@
       });
     }
 
+    // Gentle pointer micro-parallax strictly inside the constellation box
+    const constWrap = constSvg.closest('.constellation-wrap');
+    if (constWrap && !prefersReduced) {
+      constWrap.addEventListener('pointermove', (e) => {
+        const rect = constWrap.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        constSvg.style.transform = `translate3d(${(nx * 6).toFixed(1)}px, ${(ny * 6).toFixed(1)}px, 0)`;
+      });
+      constWrap.addEventListener('pointerleave', () => {
+        constSvg.style.transform = 'translate3d(0, 0, 0)';
+      });
+    }
+
     let lastTs = 0;
+    let pulseClock = 0;
     function tickOrbit(ts) {
       if (!lastTs) lastTs = ts;
       const dt = Math.min((ts - lastTs) / 1000, 0.05);
       lastTs = ts;
       if (!orbitPaused && !selectedBrandId) {
-        orbitOffset = (orbitOffset + dt * 6) % 360; // Poised slow drift: 6 deg/sec
+        orbitOffset = (orbitOffset + dt * 5.2) % 360;
         positionOrbitNodes();
+      }
+      if (!orbitPaused && !prefersReduced) {
+        pulseClock += dt;
+        BRANDS.forEach((b, i) => {
+          const pEl = pulsesG.querySelector(`circle[data-pulse-idx="${i}"]`);
+          const pt = nodeCoords[b.id];
+          if (!pEl || !pt) return;
+          // Staggered calm pulse every 5.6s per spoke
+          const cycle = ((pulseClock + i * 0.8) % 5.6) / 5.6;
+          if (cycle < 0.28 && (!selectedBrandId || selectedBrandId === b.id)) {
+            const t = cycle / 0.28;
+            const eased = 1 - Math.pow(1 - t, 2);
+            const px = CX + (pt.x - CX) * eased;
+            const py = CY + (pt.y - CY) * eased;
+            const op = Math.sin(t * Math.PI) * 0.85;
+            pEl.setAttribute('cx', px.toFixed(1));
+            pEl.setAttribute('cy', py.toFixed(1));
+            pEl.setAttribute('opacity', op.toFixed(2));
+          } else {
+            pEl.setAttribute('opacity', '0');
+          }
+        });
       }
       requestAnimationFrame(tickOrbit);
     }
@@ -2395,10 +2992,16 @@
     toggleOrbitBtn.addEventListener('click', () => {
       orbitPaused = !orbitPaused;
       toggleOrbitBtn.textContent = orbitPaused ? 'Resume motion' : 'Pause motion';
+      if (orbitPaused) {
+        pulsesG.querySelectorAll('circle').forEach(c => c.setAttribute('opacity', '0'));
+      }
+      if (window.soundEngine) window.soundEngine.playTick();
     });
     document.getElementById('orbitCenter').addEventListener('click', () => {
       selectedBrandId = null;
+      setOrbitFocus(null);
       setConstellationReadout(null);
+      if (window.soundEngine) window.soundEngine.playTick();
     });
 
     createOrbitSVG();
@@ -2858,9 +3461,15 @@
       closeAllOverlays();
       document.getElementById('detailMeta').textContent = meta;
       document.getElementById('detailTitle').textContent = title;
-      document.getElementById('detailBody').innerHTML = htmlBody;
+      const bodyEl = document.getElementById('detailBody');
+      bodyEl.innerHTML = htmlBody;
+      bodyEl.querySelectorAll('p, .card').forEach((el, i) => {
+        el.classList.add('ink-line');
+        el.style.animationDelay = (i * 80) + 'ms';
+      });
       detailOverlay.classList.add('open');
       syncBodyLock();
+      if (window.soundEngine) window.soundEngine.playSoftOpen();
     }
 
     function openBrandModal(b) {
@@ -2984,12 +3593,594 @@
     /* =====================================================================
        REPLAY & SCROLL REVEAL
        ===================================================================== */
+    /* =====================================================================
+       SIGNATURE EDITION 1: OPENING MONOGRAM CURTAIN (650ms, session-once)
+       ===================================================================== */
+    const introCurtain = document.getElementById('introCurtain');
+    if (introCurtain) {
+      const seen = sessionStorage.getItem('sa_intro_seen') === '1';
+      if (seen || prefersReduced) {
+        introCurtain.classList.add('done');
+      } else {
+        const dismiss = () => {
+          introCurtain.classList.add('done');
+          sessionStorage.setItem('sa_intro_seen', '1');
+        };
+        introCurtain.addEventListener('click', dismiss, { once: true });
+        setTimeout(dismiss, 720);
+      }
+    }
+
+    /* Subtle time-of-day study label */
+    const atmEl = document.getElementById('atmosphereChip');
+    if (atmEl) {
+      const h = new Date().getHours();
+      const label = h < 6 ? 'Midnight study' : h < 12 ? 'Morning study' : h < 17 ? 'Afternoon study' : h < 21 ? 'Evening study' : 'Night study';
+      atmEl.textContent = '· ' + label;
+    }
+
+    /* =====================================================================
+       SIGNATURE EDITION 2: WEB AUDIO GENERATIVE SOUNDSCAPE (0 KB, opt-in)
+       Warm Fmaj9 -> Dm9 -> Bbmaj7 -> Csus2 pad + procedural stereo reverb
+       + filtered rain warmth & sparse felt-piano harmonics + tactile foley
+       ===================================================================== */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.master = null;
+        this.padGain = null;
+        this.rainGain = null;
+        this.analyser = null;
+        this.enabled = false;
+        this.mode = 'auto'; // 'auto' | 'study' | 'rain'
+        this.effectiveMood = 'study';
+        this.chordIdx = 0;
+        this.chordTimer = null;
+        this.pianoTimer = null;
+        this.padOscs = [];
+        this.eqBars = Array.from(document.querySelectorAll('#soundToggle .eq-bar'));
+        this.btn = document.getElementById('soundToggle');
+        this.label = document.getElementById('soundLabel');
+        this.dock = document.getElementById('soundDock');
+        this.freqData = null;
+        this.eqRaf = null;
+        this.chords = [
+          [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+          [146.83, 220.00, 261.63, 329.63, 349.23], // Dm9
+          [116.54, 174.61, 220.00, 293.66, 349.23], // Bbmaj7
+          [130.81, 196.00, 261.63, 293.66, 392.00]  // Csus2
+        ];
+        this.pianoNotes = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33];
+        this.bindUI();
+      }
+
+      bindUI() {
+        if (this.btn) this.btn.addEventListener('click', () => this.toggle());
+        const muteBtn = document.getElementById('soundDockMute');
+        if (muteBtn) muteBtn.addEventListener('click', () => this.setEnabled(false));
+        document.querySelectorAll('[data-sound-mode]').forEach((b) => {
+          b.addEventListener('click', () => {
+            this.mode = b.dataset.soundMode;
+            document.querySelectorAll('[data-sound-mode]').forEach(x => x.classList.toggle('active', x === b));
+            this.applyMood();
+            this.playTick();
+          });
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (!this.ctx || !this.master || !this.enabled) return;
+          const now = this.ctx.currentTime;
+          this.master.gain.cancelScheduledValues(now);
+          this.master.gain.setTargetAtTime(document.hidden ? 0 : 0.22, now, 0.35);
+        });
+      }
+
+      createImpulse(seconds = 2.6, decay = 2.4) {
+        const rate = this.ctx.sampleRate;
+        const len = Math.floor(rate * seconds);
+        const buf = this.ctx.createBuffer(2, len, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+          }
+        }
+        return buf;
+      }
+
+      ensureContext() {
+        if (this.ctx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+
+        this.master = this.ctx.createGain();
+        this.master.gain.value = 0;
+
+        this.analyser = this.ctx.createAnalyser();
+        this.analyser.fftSize = 64;
+        this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
+
+        const reverb = this.ctx.createConvolver();
+        reverb.buffer = this.createImpulse(2.8, 2.5);
+        const wet = this.ctx.createGain();
+        wet.gain.value = 0.42;
+        const dry = this.ctx.createGain();
+        dry.gain.value = 0.68;
+
+        this.master.connect(dry);
+        this.master.connect(reverb);
+        reverb.connect(wet);
+        dry.connect(this.analyser);
+        wet.connect(this.analyser);
+        this.analyser.connect(this.ctx.destination);
+
+        // Warm low-pass breathing pad bus
+        this.padFilter = this.ctx.createBiquadFilter();
+        this.padFilter.type = 'lowpass';
+        this.padFilter.frequency.value = 460;
+        this.padFilter.Q.value = 0.8;
+
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        lfo.frequency.value = 0.065;
+        lfoGain.gain.value = 180;
+        lfo.connect(lfoGain);
+        lfoGain.connect(this.padFilter.frequency);
+        lfo.start();
+
+        this.padGain = this.ctx.createGain();
+        this.padGain.gain.value = 0.48;
+        this.padFilter.connect(this.padGain);
+        this.padGain.connect(this.master);
+
+        // Create 5 gentle drifting voices
+        for (let i = 0; i < 5; i++) {
+          const osc = this.ctx.createOscillator();
+          const vGain = this.ctx.createGain();
+          osc.type = i < 2 ? 'sine' : 'triangle';
+          osc.frequency.value = this.chords[0][i];
+          osc.detune.value = (i - 2) * 3.5;
+          vGain.gain.value = i === 0 ? 0.24 : 0.12;
+          osc.connect(vGain);
+          vGain.connect(this.padFilter);
+          osc.start();
+          this.padOscs.push(osc);
+        }
+
+        // Soft filtered rain/room warmth noise bed
+        const nLen = this.ctx.sampleRate * 3;
+        const nBuf = this.ctx.createBuffer(1, nLen, this.ctx.sampleRate);
+        const nData = nBuf.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < nLen; i++) {
+          const white = Math.random() * 2 - 1;
+          lastOut = (lastOut + 0.025 * white) / 1.025;
+          nData[i] = lastOut * 2.8;
+        }
+        const rainSrc = this.ctx.createBufferSource();
+        rainSrc.buffer = nBuf;
+        rainSrc.loop = true;
+
+        const rainBp = this.ctx.createBiquadFilter();
+        rainBp.type = 'bandpass';
+        rainBp.frequency.value = 620;
+        rainBp.Q.value = 0.6;
+
+        this.rainGain = this.ctx.createGain();
+        this.rainGain.gain.value = 0.0;
+        rainSrc.connect(rainBp);
+        rainBp.connect(this.rainGain);
+        this.rainGain.connect(this.master);
+        rainSrc.start();
+      }
+
+      stepChord() {
+        if (!this.ctx || !this.enabled) return;
+        this.chordIdx = (this.chordIdx + 1) % this.chords.length;
+        const chord = this.chords[this.chordIdx];
+        const now = this.ctx.currentTime;
+        this.padOscs.forEach((osc, i) => {
+          osc.frequency.setTargetAtTime(chord[i], now, 1.8);
+        });
+      }
+
+      triggerPianoNote() {
+        if (!this.ctx || !this.enabled || this.effectiveMood !== 'rain') return;
+        const now = this.ctx.currentTime;
+        const freq = this.pianoNotes[Math.floor(Math.random() * this.pianoNotes.length)];
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        overtone.type = 'triangle';
+        overtone.frequency.value = freq * 2;
+        const ovGain = this.ctx.createGain();
+        ovGain.gain.value = 0.08;
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.075, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+        osc.connect(gain);
+        overtone.connect(ovGain);
+        ovGain.connect(gain);
+        gain.connect(this.master);
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 3.4);
+        overtone.stop(now + 3.4);
+      }
+
+      applyMood(sectionId) {
+        if (this.mode === 'study') this.effectiveMood = 'study';
+        else if (this.mode === 'rain') this.effectiveMood = 'rain';
+        else {
+          this.effectiveMood = (sectionId === 'library' || sectionId === 'journal' || sectionId === 'contact') ? 'rain' : 'study';
+        }
+        if (!this.ctx || !this.rainGain || !this.padGain) return;
+        const now = this.ctx.currentTime;
+        this.rainGain.gain.setTargetAtTime(this.effectiveMood === 'rain' ? 0.24 : 0.04, now, 1.1);
+        this.padGain.gain.setTargetAtTime(this.effectiveMood === 'rain' ? 0.34 : 0.48, now, 1.1);
+      }
+
+      animateEq() {
+        if (!this.enabled || !this.analyser || !this.freqData) {
+          this.eqBars.forEach(b => { b.style.height = '3px'; });
+          return;
+        }
+        this.analyser.getByteFrequencyData(this.freqData);
+        const idxs = [1, 3, 5, 8];
+        this.eqBars.forEach((b, i) => {
+          const val = (this.freqData[idxs[i]] || 0) / 255;
+          const px = Math.round(3 + val * 9);
+          b.style.height = Math.min(12, Math.max(3, px)) + 'px';
+        });
+        this.eqRaf = requestAnimationFrame(() => this.animateEq());
+      }
+
+      setEnabled(on) {
+        this.enabled = on;
+        if (this.btn) {
+          this.btn.classList.toggle('active', on);
+          this.btn.setAttribute('aria-pressed', String(on));
+        }
+        if (this.label) this.label.textContent = on ? 'On' : 'Sound';
+        if (this.dock) this.dock.classList.toggle('open', on);
+
+        if (on) {
+          this.ensureContext();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const now = this.ctx.currentTime;
+          this.master.gain.cancelScheduledValues(now);
+          this.master.gain.setTargetAtTime(0.22, now, 0.55);
+          this.applyMood(window.__currentSectionId || 'top');
+          clearInterval(this.chordTimer);
+          clearInterval(this.pianoTimer);
+          this.chordTimer = setInterval(() => this.stepChord(), 9500);
+          this.pianoTimer = setInterval(() => this.triggerPianoNote(), 4200);
+          this.triggerPianoNote();
+          cancelAnimationFrame(this.eqRaf);
+          this.animateEq();
+        } else {
+          if (this.ctx && this.master) {
+            const now = this.ctx.currentTime;
+            this.master.gain.cancelScheduledValues(now);
+            this.master.gain.setTargetAtTime(0, now, 0.25);
+          }
+          clearInterval(this.chordTimer);
+          clearInterval(this.pianoTimer);
+          cancelAnimationFrame(this.eqRaf);
+          this.eqBars.forEach(b => { b.style.height = '3px'; });
+        }
+      }
+
+      toggle() { this.setEnabled(!this.enabled); }
+
+      playTick() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.032);
+        g.gain.setValueAtTime(0.03, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+        osc.connect(g);
+        g.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.045);
+      }
+
+      playSoftOpen() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 392;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.045, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+        osc.connect(g);
+        g.connect(this.master);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      }
+    }
+
+    window.soundEngine = new SoundEngine();
+
+    /* Keyboard shortcut M for Sound toggle (outside inputs) */
+    window.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (!e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'm') {
+        window.soundEngine.toggle();
+      }
+    });
+
+    /* Subtle tactile ticks + smooth filter polish on all filter controls */
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (window.soundEngine) window.soundEngine.playTick();
+        const targetIds = btn.hasAttribute('data-proj-filter') ? ['projectBars']
+          : btn.hasAttribute('data-lab-filter') ? ['labGrid']
+          : btn.hasAttribute('data-work-filter') ? ['worksGrid']
+          : [];
+        targetIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.remove('filter-swap-in');
+            void el.offsetWidth;
+            el.classList.add('filter-swap-in');
+          }
+        });
+      });
+    });
+
+    /* =====================================================================
+       SIGNATURE EDITION 3: ECOSYSTEM CONNECTION MAP
+       3-column curved-path diagram: 5 Core Values -> 7 Ventures -> 8 Lab
+       ===================================================================== */
+    const CONN_VALUES = [
+      { id: 'val-vision', label: 'Vision' },
+      { id: 'val-innovation', label: 'Innovation' },
+      { id: 'val-trust', label: 'Trust' },
+      { id: 'val-elegance', label: 'Elegance' },
+      { id: 'val-longterm', label: 'Long-term thinking' }
+    ];
+    const CONN_BRANDS = [
+      { id: 'br-companio', label: 'Companio' },
+      { id: 'br-proxygo', label: 'ProxyGo' },
+      { id: 'br-ips', label: 'Indian Public School' },
+      { id: 'br-trendora', label: 'Trendora' },
+      { id: 'br-vervifa', label: 'Vervifa' },
+      { id: 'br-wavex', label: 'Wave X' },
+      { id: 'br-zigzag', label: 'ZigZag' }
+    ];
+    const CONN_LAB = [
+      { id: 'lab-commerce', label: 'Curated Commerce Protocol' },
+      { id: 'lab-ai', label: 'Human-First AI Companion' },
+      { id: 'lab-longevity', label: 'Longevity of Brands' },
+      { id: 'lab-privacy', label: 'Privacy as a Default' },
+      { id: 'lab-edu', label: 'Education for a Changing World' },
+      { id: 'lab-ui', label: 'The Elegant Interface' },
+      { id: 'lab-frontier', label: 'Frontier Experience Lab' },
+      { id: 'lab-media', label: 'Slow Media Thesis' }
+    ];
+    const CONN_EDGES = [
+      ['val-vision', 'br-companio'], ['val-vision', 'br-ips'], ['val-vision', 'br-wavex'],
+      ['val-innovation', 'br-companio'], ['val-innovation', 'br-wavex'], ['val-innovation', 'br-proxygo'],
+      ['val-trust', 'br-proxygo'], ['val-trust', 'br-trendora'], ['val-trust', 'br-ips'],
+      ['val-elegance', 'br-trendora'], ['val-elegance', 'br-vervifa'], ['val-elegance', 'br-zigzag'],
+      ['val-longterm', 'br-ips'], ['val-longterm', 'br-vervifa'], ['val-longterm', 'br-zigzag'],
+      ['br-companio', 'lab-ai'], ['br-companio', 'lab-ui'],
+      ['br-proxygo', 'lab-privacy'], ['br-proxygo', 'lab-ui'],
+      ['br-ips', 'lab-edu'], ['br-ips', 'lab-longevity'],
+      ['br-trendora', 'lab-commerce'], ['br-trendora', 'lab-longevity'],
+      ['br-vervifa', 'lab-longevity'], ['br-vervifa', 'lab-commerce'],
+      ['br-wavex', 'lab-frontier'], ['br-wavex', 'lab-ai'],
+      ['br-zigzag', 'lab-media'], ['br-zigzag', 'lab-frontier']
+    ];
+
+    function renderConnectionMap() {
+      const svg = document.getElementById('connectionSvg');
+      if (!svg) return;
+      const colX = [16, 360, 688];
+      const boxW = [180, 196, 216];
+      const topY = 48, bottomY = 356;
+      const coords = {};
+
+      function placeCol(items, ci) {
+        const step = (bottomY - topY) / Math.max(items.length - 1, 1);
+        items.forEach((it, i) => {
+          coords[it.id] = { x: colX[ci], y: topY + step * i, w: boxW[ci], col: ci, label: it.label };
+        });
+      }
+      placeCol(CONN_VALUES, 0);
+      placeCol(CONN_BRANDS, 1);
+      placeCol(CONN_LAB, 2);
+
+      const headers = `
+        <g font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">
+          <text x="${colX[0]}" y="22">Core values (5)</text>
+          <text x="${colX[1]}" y="22">Published ventures (7)</text>
+          <text x="${colX[2]}" y="22">Vision lab concepts (8)</text>
+        </g>
+      `;
+
+      const edgesHtml = CONN_EDGES.map(([a, b], i) => {
+        const p1 = coords[a], p2 = coords[b];
+        const x1 = p1.x + p1.w, y1 = p1.y;
+        const x2 = p2.x, y2 = p2.y;
+        const mx = (x1 + x2) / 2;
+        return `<path class="conn-path" data-from="${a}" data-to="${b}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}"></path>`;
+      }).join('');
+
+      const allNodes = [...CONN_VALUES, ...CONN_BRANDS, ...CONN_LAB];
+      const nodesHtml = allNodes.map((n) => {
+        const c = coords[n.id];
+        return `
+          <g class="conn-node" data-nid="${n.id}" tabindex="0" role="button" aria-label="${n.label}">
+            <rect x="${c.x}" y="${c.y - 14}" width="${c.w}" height="28" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect>
+            <text x="${c.x + 12}" y="${c.y + 4}" font-family="var(--font-sans)" font-size="12" fill="var(--text)">${n.label}</text>
+          </g>
+        `;
+      }).join('');
+
+      svg.innerHTML = headers + `<g id="connEdges">${edgesHtml}</g><g id="connNodes">${nodesHtml}</g>`;
+
+      let lockedId = null;
+      function highlightNode(nid) {
+        const paths = svg.querySelectorAll('.conn-path');
+        const nodes = svg.querySelectorAll('.conn-node');
+        if (!nid) {
+          paths.forEach(p => { p.classList.remove('lit', 'dim'); });
+          nodes.forEach(n => { n.classList.remove('lit', 'dim'); });
+          document.getElementById('connTag').textContent = 'All pathways';
+          document.getElementById('connTitle').textContent = 'Values → Ventures → Future concepts';
+          document.getElementById('connDesc').textContent = 'Hover or tap any node across the three columns to trace its exact connections in brushed brass';
+          return;
+        }
+        const connected = new Set([nid]);
+        // Two-hop BFS so hovering a Value lights its Ventures AND downstream Lab items!
+        CONN_EDGES.forEach(([a, b]) => { if (a === nid) connected.add(b); if (b === nid) connected.add(a); });
+        const hop1 = Array.from(connected);
+        CONN_EDGES.forEach(([a, b]) => {
+          if (coords[nid].col === 0 && hop1.includes(a) && coords[a].col === 1) connected.add(b);
+          if (coords[nid].col === 2 && hop1.includes(b) && coords[b].col === 1) connected.add(a);
+        });
+        let litEdges = 0;
+        paths.forEach((p) => {
+          const f = p.dataset.from, t = p.dataset.to;
+          const isLit = (f === nid || t === nid || (connected.has(f) && connected.has(t) && ((coords[nid].col === 0 && coords[f].col === 1) || (coords[nid].col === 2 && coords[t].col === 1))));
+          p.classList.toggle('lit', isLit);
+          p.classList.toggle('dim', !isLit);
+          if (isLit) litEdges++;
+        });
+        nodes.forEach((n) => {
+          const isLit = connected.has(n.dataset.nid);
+          n.classList.toggle('lit', n.dataset.nid === nid || isLit);
+          n.classList.toggle('dim', !isLit);
+        });
+        const info = coords[nid];
+        const colName = info.col === 0 ? 'Core value' : info.col === 1 ? 'Published venture' : 'Vision lab concept';
+        document.getElementById('connTag').textContent = colName;
+        document.getElementById('connTitle').textContent = info.label;
+        document.getElementById('connDesc').textContent = `${litEdges} active pathway${litEdges === 1 ? '' : 's'} traced across ${connected.size - 1} connected node${connected.size - 1 === 1 ? '' : 's'}`;
+      }
+
+      svg.querySelectorAll('.conn-node').forEach((g) => {
+        const id = g.dataset.nid;
+        g.addEventListener('mouseenter', () => { if (!lockedId) highlightNode(id); });
+        g.addEventListener('mouseleave', () => { if (!lockedId) highlightNode(null); });
+        g.addEventListener('focus', () => highlightNode(id));
+        g.addEventListener('click', () => {
+          lockedId = lockedId === id ? null : id;
+          highlightNode(lockedId);
+          if (window.soundEngine) window.soundEngine.playTick();
+        });
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            lockedId = lockedId === id ? null : id;
+            highlightNode(lockedId);
+          }
+        });
+      });
+      document.getElementById('connReset').addEventListener('click', () => {
+        lockedId = null;
+        highlightNode(null);
+        if (window.soundEngine) window.soundEngine.playTick();
+      });
+    }
+
+    /* =====================================================================
+       SIGNATURE EDITION 4: INTERACTIVE 20-YEAR HORIZON DRAFTING RULER
+       Scrub with mouse, touch, or ArrowLeft/ArrowRight across Years 0..20
+       ===================================================================== */
+    function initHorizonRuler() {
+      const stage = document.getElementById('rulerStage');
+      const svg = document.getElementById('rulerSvg');
+      const cursor = document.getElementById('rulerCursor');
+      if (!stage || !svg || !cursor) return;
+
+      const pinsWrap = document.getElementById('rulerPins');
+      // Render fine drafting ticks + horizon line in SVG (text & pins live in HTML so they never stretch)
+      let ticks = '';
+      for (let yr = 0; yr <= 20; yr++) {
+        const x = (yr / 20) * 1000;
+        const major = yr % 5 === 0;
+        ticks += `<line vector-effect="non-scaling-stroke" x1="${x}" y1="${major ? 28 : 38}" x2="${x}" y2="112" stroke="${major ? 'var(--border-strong)' : 'var(--grid-line)'}" stroke-width="${major ? 1.2 : 1}"></line>`;
+      }
+      let cD = '';
+      let pinsHtml = '';
+      JOURNEY.forEach((j, i) => {
+        const pctX = (i / (JOURNEY.length - 1)) * 100;
+        const x = (i / (JOURNEY.length - 1)) * 1000;
+        const y = 96 - (j.score / 100) * 52;
+        const pctY = (y / 112) * 100;
+        cD += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+        pinsHtml += `<span class="ruler-pin" style="left:${pctX.toFixed(2)}%; top:${pctY.toFixed(2)}%;"></span>`;
+      });
+      ticks += `<path vector-effect="non-scaling-stroke" d="${cD}" fill="none" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"></path>`;
+      svg.innerHTML = ticks;
+      if (pinsWrap) pinsWrap.innerHTML = pinsHtml;
+
+      let pct = 0.5;
+      function setPct(next) {
+        pct = Math.max(0, Math.min(1, next));
+        cursor.style.left = (pct * 100).toFixed(2) + '%';
+        const yr = Math.round(pct * 20);
+        const fIdx = pct * (JOURNEY.length - 1);
+        const lo = Math.floor(fIdx), hi = Math.min(JOURNEY.length - 1, lo + 1);
+        const frac = fIdx - lo;
+        const interpScore = Math.round(JOURNEY[lo].score + (JOURNEY[hi].score - JOURNEY[lo].score) * frac);
+        const nearest = JOURNEY[Math.round(fIdx)];
+        stage.setAttribute('aria-valuenow', String(yr));
+        document.getElementById('rulerYear').textContent = yr === 0 ? 'Origin · Y0' : yr === 20 ? 'Horizon · Y+20' : `Year +${yr}`;
+        document.getElementById('rulerTitle').textContent = `${nearest.idx} · ${nearest.phase} — ${nearest.title}`;
+        document.getElementById('rulerDesc').textContent = nearest.desc;
+        document.getElementById('rulerScore').textContent = `${interpScore} / 100 index`;
+      }
+      setPct(pct);
+
+      const innerTrack = stage.querySelector('.ruler-inner');
+      let dragging = false;
+      const moveFromEvent = (e) => {
+        const rect = (innerTrack || stage).getBoundingClientRect();
+        setPct((e.clientX - rect.left) / rect.width);
+      };
+      stage.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        stage.setPointerCapture(e.pointerId);
+        moveFromEvent(e);
+        if (window.soundEngine) window.soundEngine.playTick();
+      });
+      stage.addEventListener('pointermove', (e) => { if (dragging) moveFromEvent(e); });
+      stage.addEventListener('pointerup', () => { dragging = false; });
+      stage.addEventListener('pointercancel', () => { dragging = false; });
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); setPct(pct + 0.05); if (window.soundEngine) window.soundEngine.playTick(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setPct(pct - 0.05); if (window.soundEngine) window.soundEngine.playTick(); }
+      });
+    }
+
+    /* =====================================================================
+       REPLAY, SCROLL PROGRESS, CHAPTER RAIL & SCROLL-DRAWN CURVE
+       ===================================================================== */
+    let manualReplay = false;
     document.getElementById('replayCharts').addEventListener('click', () => {
+      manualReplay = true;
       renderProjectBars(true);
       renderDonut(donutMode);
       renderTrajectory();
       renderQuoteRanks(true);
       runCountUps();
+      if (window.soundEngine) window.soundEngine.playTick();
     });
 
     // Safe reveal observer (immediately reveals above-the-fold & fallback timer)
@@ -3009,17 +4200,48 @@
     }
     setTimeout(() => revealEls.forEach(el => el.classList.add('in')), 1200);
 
-    // Scrollspy for active nav state (clears at top of hero)
+    // Unified scroll handler: nav scrollspy + 1px progress hairline + chapter rail + sound mood + trajectory draw
     const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-item'));
     const navSections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const railTicks = Array.from(document.querySelectorAll('#chapterRail .rail-tick'));
+    const scrollBar = document.getElementById('scrollBar');
+
     function updateActiveNav() {
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const prog = Math.max(0, Math.min(1, window.scrollY / docH));
+      if (scrollBar) scrollBar.style.transform = `scaleX(${prog.toFixed(4)})`;
+
       const y = window.scrollY + 140;
       let currentId = '';
       navSections.forEach(sec => {
         if (sec.offsetTop <= y) currentId = sec.id;
       });
       if (window.scrollY < 260) currentId = '';
+      window.__currentSectionId = currentId || 'top';
+
       navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + currentId));
+      railTicks.forEach(t => t.classList.toggle('active', t.dataset.sec === (currentId || 'top')));
+
+      if (window.soundEngine && window.soundEngine.enabled) {
+        window.soundEngine.applyMood(currentId || 'top');
+      }
+
+      // Gentle scroll-linked trajectory stroke draw before Replay is clicked
+      if (!manualReplay && !prefersReduced) {
+        const line = document.getElementById('trajLine');
+        const svg = document.getElementById('trajectorySvg');
+        if (line && svg && line.getTotalLength) {
+          const r = svg.getBoundingClientRect();
+          const winH = window.innerHeight;
+          if (r.top < winH && r.bottom > 0) {
+            const p = Math.max(0.15, Math.min(1, (winH - r.top) / (winH * 0.72)));
+            const len = line.getTotalLength();
+            line.style.transition = 'stroke-dashoffset 140ms linear';
+            line.style.strokeDasharray = len;
+            line.style.strokeDashoffset = String(len * (1 - p));
+          }
+        }
+      }
     }
     window.addEventListener('scroll', updateActiveNav, { passive: true });
     updateActiveNav();
@@ -3035,6 +4257,8 @@
     renderDonut('all');
     renderTrajectory();
     renderQuoteRanks(true);
+    renderConnectionMap();
+    initHorizonRuler();
     runCountUps();
   </script>
 </body>
