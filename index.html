@@ -1721,7 +1721,7 @@
     /* Interactive 20-Year Horizon Drafting Ruler */
     .ruler-stage {
       position: relative;
-      padding: 16px 0 8px;
+      padding: 28px 0 8px;
       user-select: none;
       touch-action: none;
       cursor: ew-resize;
@@ -1748,23 +1748,26 @@
     }
     .ruler-scale {
       position: absolute;
-      top: 9px;
+      top: -22px;
       left: 0;
       right: 0;
-      display: flex;
-      justify-content: space-between;
+      height: 14px;
       font-family: var(--font-mono);
       font-size: 11px;
       line-height: 1;
       color: var(--text-muted);
       pointer-events: none;
-      z-index: 2;
     }
     .ruler-scale span {
-      background-color: var(--bg);
-      padding-inline: 4px;
-      border-radius: 3px;
+      position: absolute;
+      top: 0;
+      white-space: nowrap;
     }
+    .ruler-scale span:nth-child(1) { left: 0%; }
+    .ruler-scale span:nth-child(2) { left: 25%; transform: translateX(-50%); }
+    .ruler-scale span:nth-child(3) { left: 50%; transform: translateX(-50%); }
+    .ruler-scale span:nth-child(4) { left: 75%; transform: translateX(-50%); }
+    .ruler-scale span:nth-child(5) { right: 0%; }
     .ruler-pins {
       position: absolute;
       inset: 0;
@@ -4114,7 +4117,7 @@
       for (let yr = 0; yr <= 20; yr++) {
         const x = (yr / 20) * 1000;
         const major = yr % 5 === 0;
-        ticks += `<line vector-effect="non-scaling-stroke" x1="${x}" y1="${major ? 28 : 38}" x2="${x}" y2="112" stroke="${major ? 'var(--border-strong)' : 'var(--grid-line)'}" stroke-width="${major ? 1.2 : 1}"></line>`;
+        ticks += `<line vector-effect="non-scaling-stroke" x1="${x}" y1="${major ? 0 : 18}" x2="${x}" y2="112" stroke="${major ? 'var(--border-strong)' : 'var(--grid-line)'}" stroke-width="${major ? 1.2 : 1}"></line>`;
       }
       let cD = '';
       let pinsHtml = '';
