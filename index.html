@@ -1,0 +1,3041 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shamim Ahmed — Founder, Author & Brand Ecosystem</title>
+  <meta name="description" content="The digital headquarters of Shamim Ahmed — founder, entrepreneur, and author building enduring ventures, research, and literary work." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161513' stroke='%23c8a96e' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%23c8a96e'%3ESA%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* =====================================================================
+       UNSLOP DESIGN TOKENS — Warm Architectural Editorial Ramp
+       Default: Dark oiled walnut / obsidian + brushed brass accent (#c8a96e)
+       Optional Light: Warm uncoated paper + darkened brass ink (#7d5e28)
+       Strictly 4px grid, sentence case, single easing curve, tabular figures.
+       ===================================================================== */
+    :root {
+      --bg-deep: #12110f;
+      --bg: #161513;
+      --surface: #1c1a18;
+      --surface-raised: #262421;
+      --surface-hover: #2d2a26;
+      --border: rgba(239, 233, 222, 0.08);
+      --border-strong: rgba(239, 233, 222, 0.16);
+      --text: #efe9de;
+      --text-secondary: #aaa398;
+      --text-muted: #8e887d;
+      --accent: #c8a96e;
+      --accent-soft: rgba(200, 169, 110, 0.12);
+      --accent-border: rgba(200, 169, 110, 0.34);
+      --accent-ink: #161513;
+      --positive: #4cc38a;
+      --positive-soft: rgba(76, 195, 138, 0.12);
+      --btn-primary-bg: #efe9de;
+      --btn-primary-fg: #161513;
+      --btn-primary-hover: #ffffff;
+      --focus-ring: rgba(200, 169, 110, 0.55);
+      --overlay-bg: rgba(12, 11, 10, 0.92);
+      --grid-line: rgba(239, 233, 222, 0.06);
+      --shadow-float: 0 16px 48px rgba(0, 0, 0, 0.55);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+      --radius-xs: 6px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --container: 1280px;
+      --header-h: 64px;
+    }
+
+    html[data-theme="light"] {
+      --bg-deep: #efe9df;
+      --bg: #f7f4ee;
+      --surface: #fdfbf7;
+      --surface-raised: #f0ebe2;
+      --surface-hover: #e7e0d4;
+      --border: rgba(31, 27, 22, 0.09);
+      --border-strong: rgba(31, 27, 22, 0.18);
+      --text: #1f1b16;
+      --text-secondary: #564e44;
+      --text-muted: #6f665b;
+      --accent: #8c682b;
+      --accent-soft: rgba(140, 104, 43, 0.10);
+      --accent-border: rgba(140, 104, 43, 0.32);
+      --accent-ink: #fdfbf7;
+      --positive: #15803d;
+      --positive-soft: rgba(21, 128, 61, 0.10);
+      --btn-primary-bg: #1f1b16;
+      --btn-primary-fg: #fdfbf7;
+      --btn-primary-hover: #332c24;
+      --focus-ring: rgba(140, 104, 43, 0.45);
+      --overlay-bg: rgba(247, 244, 238, 0.94);
+      --grid-line: rgba(31, 27, 22, 0.07);
+      --shadow-float: 0 12px 32px rgba(31, 27, 22, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 220ms var(--ease), color 220ms var(--ease);
+      overflow-x: hidden;
+    }
+    body.modal-open { overflow: hidden; }
+
+    /* Accessibility focus */
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .serif { font-family: var(--font-display); }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+    svg { display: block; flex-shrink: 0; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+    @media (min-width: 1024px) {
+      .container { padding-inline: 32px; }
+    }
+
+    /* =====================================================================
+       HEADER — Solid surface, clean single-row chrome, fixed 64px height
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background-color: var(--bg-deep);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 220ms var(--ease), border-color 220ms var(--ease);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .primary-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+    @media (min-width: 960px) {
+      .primary-nav { display: flex; }
+    }
+    .nav-item {
+      height: 32px;
+      padding-inline: 12px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: color 140ms var(--ease), background-color 140ms var(--ease);
+      white-space: nowrap;
+    }
+    .nav-item:hover {
+      color: var(--text);
+      background-color: var(--surface);
+    }
+    .nav-item.active {
+      color: var(--text);
+      background-color: var(--surface-raised);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      height: 36px;
+      min-width: 36px;
+      padding-inline: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      transition: color 140ms var(--ease), background-color 140ms var(--ease), border-color 140ms var(--ease), transform 120ms var(--ease);
+    }
+    .icon-btn:hover {
+      color: var(--text);
+      background-color: var(--surface-raised);
+      border-color: var(--border-strong);
+    }
+    .icon-btn:active { transform: scale(0.98); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1;
+      padding: 3px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+    }
+    .search-label { display: none; }
+    @media (min-width: 640px) {
+      .search-label { display: inline-flex; align-items: center; gap: 8px; }
+    }
+
+    /* =====================================================================
+       BUTTONS — Control radius 8px, quiet surface steps, no glow
+       ===================================================================== */
+    .btn {
+      height: 44px;
+      padding-inline: 20px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: 1px solid transparent;
+    }
+    .btn-primary:hover { background-color: var(--btn-primary-hover); }
+    .btn-secondary {
+      background-color: var(--surface-raised);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .btn-secondary:hover { background-color: var(--surface-hover); }
+    .btn-sm {
+      height: 36px;
+      padding-inline: 14px;
+      font-size: 13px;
+    }
+
+    /* =====================================================================
+       SECTION RHYTHM & TYPOGRAPHY
+       ===================================================================== */
+    .section {
+      padding-block: 72px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 1024px) {
+      .section { padding-block: 96px; }
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    @media (min-width: 768px) {
+      .section-head-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+    .eyebrow-tick {
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 400;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .section-sub {
+      margin: 0;
+      max-width: 40rem;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       HERO — Asymmetric split with live motion-graphic Ecosystem Constellation
+       ===================================================================== */
+    .hero {
+      padding-block: 56px 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 1024px) {
+      .hero { padding-block: 72px 80px; }
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 48px;
+      }
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 36rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(44px, 6vw, 72px);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .hero-lead {
+      margin: 0;
+      font-size: clamp(16px, 1.4vw, 19px);
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 34rem;
+    }
+    .hero-motto {
+      padding-left: 16px;
+      border-left: 2px solid var(--accent);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 4px;
+    }
+    .hero-footnote {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Hero Constellation Visual Panel (One Bright Element) */
+    .visual-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .visual-panel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--accent);
+    }
+    .status-dot.positive { background-color: var(--positive); }
+    .status-dot.muted { background-color: var(--text-muted); }
+
+    .constellation-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      background-color: var(--bg-deep);
+    }
+    .constellation-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .constellation-tooltip {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+    .ct-left { min-width: 0; }
+    .ct-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ct-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ct-metric {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       STATS ROW — Equal height, numbers + label + factual reference only
+       ===================================================================== */
+    .stats-strip {
+      padding-block: 32px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-deep);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .stat-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .stat-value {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-ref {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       CARDS & GRIDS
+       ===================================================================== */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .card-interactive {
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 140ms var(--ease);
+    }
+    .card-interactive:hover {
+      background-color: var(--surface-raised);
+      border-color: var(--border-strong);
+    }
+
+    /* Dashboard Varied-Width Layout */
+    .data-grid-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 1024px) {
+      .data-grid-top {
+        grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      }
+    }
+    .data-grid-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .data-grid-top > *, .data-grid-bottom > * {
+      min-width: 0;
+    }
+    @media (min-width: 1024px) {
+      .data-grid-bottom {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      }
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .panel-header > div {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .panel-caption {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* Filter Tabs */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      height: 32px;
+      padding-inline: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text-secondary);
+      font-size: 13px;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .filter-btn.active {
+      background-color: var(--surface-raised);
+      border-color: var(--accent-border);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Project Motion Bar Graph */
+    .project-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .proj-row {
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .proj-row:hover {
+      background-color: var(--surface-raised);
+      border-color: var(--border-strong);
+    }
+    .proj-row.expanded {
+      background-color: var(--surface-raised);
+      border-color: var(--accent-border);
+    }
+    .proj-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .proj-name-group {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .proj-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .proj-cat {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: none;
+    }
+    @media (min-width: 640px) {
+      .proj-cat { display: inline; }
+    }
+    .proj-status {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background-color: var(--surface);
+    }
+    .proj-status.live {
+      color: var(--positive);
+      border-color: rgba(76, 195, 138, 0.25);
+      background-color: var(--positive-soft);
+    }
+    .proj-status.progress {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background-color: var(--accent-soft);
+    }
+    .proj-pct {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      width: 44px;
+      text-align: right;
+    }
+    .bar-track {
+      position: relative;
+      height: 8px;
+      width: 100%;
+      border-radius: 4px;
+      background-color: var(--surface-raised);
+      overflow: hidden;
+    }
+    .bar-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      height: 100%;
+      width: 100%;
+      border-radius: 4px;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 900ms var(--ease);
+    }
+    .bar-fill.live { background-color: var(--positive); }
+    .bar-fill.planned { background-color: var(--text-muted); }
+    .proj-milestones {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .proj-row.expanded .proj-milestones { display: block; }
+    .proj-desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .milestone-list {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .milestone-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .milestone-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .milestone-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      width: 22px;
+    }
+
+    /* Distribution Breakdown Panel */
+    .donut-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .donut-svg-wrap {
+      width: 200px;
+      height: 200px;
+      position: relative;
+    }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+    .donut-num {
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .donut-lbl {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .legend-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .legend-row {
+      display: grid;
+      grid-template-columns: 12px minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      padding: 6px 8px;
+      border-radius: var(--radius-xs);
+      transition: background-color 140ms var(--ease);
+    }
+    .legend-row:hover { background-color: var(--surface-raised); }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+    .legend-name { color: var(--text); }
+    .legend-count { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); }
+    .legend-share { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); width: 38px; text-align: right; }
+
+    /* Journey Horizon Area/Line Chart */
+    .line-chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .line-chart-svg {
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      display: block;
+    }
+    .chart-readout {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 52px;
+    }
+    .cr-stage {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .cr-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .cr-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      flex: 1 1 260px;
+    }
+
+    /* Ranked Quote Theme Bars */
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rank-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr) 28px;
+      align-items: center;
+      gap: 12px;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .rank-btn:hover {
+      background-color: var(--surface-raised);
+      border-color: var(--border);
+    }
+    .rank-name {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rank-btn:hover .rank-name { color: var(--text); }
+    .rank-track {
+      height: 6px;
+      background-color: var(--surface-raised);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .rank-fill {
+      height: 100%;
+      background-color: var(--text-secondary);
+      border-radius: 3px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 800ms var(--ease);
+    }
+    .rank-fill.lead { background-color: var(--accent); }
+    .rank-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* =====================================================================
+       BRAND ECOSYSTEM — 7 Published Ventures (clean architectural grid)
+       ===================================================================== */
+    .brands-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .brands-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .brand-card {
+      text-align: left;
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .brand-card:hover {
+      background-color: var(--surface-raised);
+      border-color: var(--border-strong);
+    }
+    .brand-card.featured {
+      grid-column: span 1;
+    }
+    @media (min-width: 1024px) {
+      .brand-card.featured {
+        grid-column: span 2;
+      }
+      .brand-card.featured .brand-tagline { max-width: 38rem; }
+    }
+    .brand-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+    .brand-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--accent);
+    }
+    .brand-sector {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .brand-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .brand-tagline {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .brand-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      width: 100%;
+    }
+
+    .audit-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-deep);
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       ABOUT, MISSION, VALUES & TIMELINE
+       ===================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .about-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 48px;
+      }
+    }
+    .prose {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .prose p { margin: 0; }
+    .quote-feature {
+      margin: 0 0 24px;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background-color: var(--surface);
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2vw, 24px);
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .mv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .values-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .value-tag {
+      padding: 6px 12px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .timeline-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .timeline-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .tl-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tl-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .tl-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .tl-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       VISION LAB, LITERARY WORKS, QUOTES, JOURNAL
+       ===================================================================== */
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .cards-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .cards-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .cards-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+    .tag-quiet {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .work-card {
+      text-align: left;
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .work-card:hover {
+      background-color: var(--surface-raised);
+      border-color: var(--border-strong);
+    }
+    .work-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .work-excerpt {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .quote-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .quote-text {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .vault-row {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .vault-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .vault-card {
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* =====================================================================
+       CONTACT & FOOTER
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; }
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .form-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 12px 14px;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--bg-deep);
+    }
+    .form-textarea { min-height: 120px; resize: vertical; }
+    .form-success {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(76, 195, 138, 0.30);
+      background-color: var(--positive-soft);
+      color: var(--positive);
+      font-size: 14px;
+    }
+    .form-success.show { display: block; }
+
+    .site-footer {
+      background-color: var(--bg-deep);
+      padding-block: 48px 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .footer-links a, .footer-links button {
+      text-align: left;
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: color 140ms var(--ease);
+    }
+    .footer-links a:hover, .footer-links button:hover { color: var(--text); }
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       OVERLAYS — Solid opaque backgrounds, z-50, zero bleed-through bug
+       ===================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: var(--overlay-bg);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 64px 16px 32px;
+      overflow-y: auto;
+    }
+    .overlay.open { display: flex; }
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: var(--bg-deep);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .menu-overlay.open { display: flex; }
+    .menu-header {
+      height: var(--header-h);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .menu-body {
+      padding-block: 40px 64px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    @media (min-width: 960px) {
+      .menu-body { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 64px; }
+    }
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--border);
+      transition: color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .menu-link:hover { border-color: var(--accent-border); }
+    .menu-link-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .menu-idx { font-family: var(--font-mono); font-size: 12px; color: var(--accent); width: 24px; }
+    .menu-title { font-family: var(--font-display); font-size: 24px; color: var(--text); }
+    .menu-sub { font-size: 13px; color: var(--text-muted); text-align: right; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+      animation: modalIn 180ms var(--ease) both;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-body {
+      padding: 20px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    .search-input-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-result {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 120ms var(--ease);
+    }
+    .search-result:hover { background-color: var(--surface-raised); }
+
+    /* One-shot subtle entrance animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 420ms var(--ease), transform 420ms var(--ease);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* SVG chart draw motion */
+    .draw-path {
+      transition: stroke-dashoffset 1100ms var(--ease);
+    }
+    .fade-area {
+      opacity: 0;
+      transition: opacity 900ms var(--ease) 220ms;
+    }
+    .fade-area.in { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .bar-fill, .rank-fill { transform: scaleX(1) !important; }
+      .fade-area { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       HEADER
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Shamim Ahmed home">
+        <span class="brand-mark" aria-hidden="true">SA</span>
+        <span>Shamim Ahmed</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#metrics" class="nav-item">Portfolio data</a>
+        <a href="#brands" class="nav-item">Brands</a>
+        <a href="#about" class="nav-item">About</a>
+        <a href="#vision-lab" class="nav-item">Vision lab</a>
+        <a href="#library" class="nav-item">Library</a>
+        <a href="#journal" class="nav-item">Journal</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button id="searchOpen" class="icon-btn" type="button" aria-label="Search portfolio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="search-label">Search <span class="kbd">⌘K</span></span>
+        </button>
+        <button id="menuOpen" class="icon-btn" type="button" aria-label="Open full navigation index">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="8" y2="8"></line>
+            <line x1="4" x2="20" y1="16" y2="16"></line>
+          </svg>
+          <span class="search-label">Index</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================
+         HERO — Asymmetric Split + Interactive Motion-Graphic Constellation
+         =================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-meta">
+            <span class="eyebrow-tick">01</span>
+            <span>Founder · Entrepreneur · Author</span>
+          </div>
+          <h1 class="hero-title">Shamim Ahmed</h1>
+          <p class="hero-lead">
+            Digital headquarters for a growing ecosystem of ventures across software, privacy infrastructure, commerce, education, and culture — paired with research notes and literary writing.
+          </p>
+          <div class="hero-motto">Where Vision Meets Innovation</div>
+          <div class="hero-actions">
+            <a href="#metrics" class="btn btn-primary">
+              <span>Explore portfolio data</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#brands" class="btn btn-secondary">Browse 7 brands</a>
+          </div>
+          <div class="hero-footnote">
+            <span>20+ year horizon</span>
+            <span>6 active roadmap projects</span>
+            <span>9 literary works</span>
+          </div>
+        </div>
+
+        <!-- Motion-Graphics Hero Instrument: Ecosystem Constellation -->
+        <div class="visual-panel" aria-label="Interactive ecosystem constellation graph">
+          <div class="visual-panel-bar">
+            <span class="live-indicator">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Ecosystem orbit · 7 published ventures</span>
+            </span>
+            <button id="toggleOrbit" type="button" class="mono" style="color: var(--text-secondary); font-size: 12px;">Pause motion</button>
+          </div>
+          <div class="constellation-wrap">
+            <svg id="constellationSvg" class="constellation-svg" viewBox="0 0 560 476" role="img" aria-label="Animated orbital diagram connecting Shamim Ahmed to seven ventures across industries">
+              <!-- Architectural crosshair & rings -->
+              <g id="orbitGrid" stroke="var(--grid-line)" stroke-width="1" fill="none">
+                <line x1="280" y1="24" x2="280" y2="452"></line>
+                <line x1="24" y1="238" x2="536" y2="238"></line>
+                <circle cx="280" cy="238" r="76" stroke-dasharray="3 5"></circle>
+                <circle cx="280" cy="238" r="136"></circle>
+                <circle cx="280" cy="238" r="196" stroke-dasharray="2 6"></circle>
+              </g>
+              <!-- Axis tick labels placed outside active orbital band -->
+              <g font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">
+                <text x="288" y="34">Outer frontier</text>
+                <text x="28" y="232">West</text>
+                <text x="532" y="232" text-anchor="end">East</text>
+                <text x="280" y="458" text-anchor="middle">20+ year ecosystem orbit</text>
+              </g>
+              <!-- Dynamic spokes & orbital nodes rendered via JS -->
+              <g id="orbitSpokes"></g>
+              <g id="orbitNodes"></g>
+              <!-- Center HQ node -->
+              <g id="orbitCenter" style="cursor:pointer;">
+                <circle cx="280" cy="238" r="32" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"></circle>
+                <text x="280" y="243" text-anchor="middle" font-family="var(--font-display)" font-size="17" fill="var(--text)">SA</text>
+              </g>
+            </svg>
+          </div>
+          <div class="constellation-tooltip" id="constellationReadout">
+            <div class="ct-left">
+              <div class="ct-title">
+                <span class="status-dot positive" id="ctDot"></span>
+                <span id="ctTitle">Digital Headquarters</span>
+              </div>
+              <div class="ct-desc" id="ctDesc">Hover or select any venture node to inspect its sector and roadmap status</div>
+            </div>
+            <div class="ct-metric" id="ctMetric">7 / 7 live</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         RECONCILED STATS STRIP — Numbers, labels & exact source references
+         =================================================================== -->
+    <section class="stats-strip" aria-label="Ecosystem summary figures">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Published brands</div>
+          <div class="stat-value count-up" data-target="7" data-suffix="">0</div>
+          <div class="stat-ref">Live on /brands directory</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg project completion</div>
+          <div class="stat-value count-up" data-target="53" data-suffix="%">0%</div>
+          <div class="stat-ref">Across 6 roadmap initiatives</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Literary works</div>
+          <div class="stat-value count-up" data-target="9" data-suffix="">0</div>
+          <div class="stat-ref">2 stories · 4 poems · 3 collections</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Vision lab entries</div>
+          <div class="stat-value count-up" data-target="8" data-suffix="">0</div>
+          <div class="stat-ref">4 disciplines · 2023–2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MOTION GRAPHICS & ANALYTICS DASHBOARD — Built strictly from real data
+         =================================================================== -->
+    <section id="metrics" class="section">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-tick">02</span><span>Portfolio telemetry & motion graphs</span></div>
+            <h2 class="h2" style="margin-top: 8px;">Execution mapped in real numbers</h2>
+            <p class="section-sub" style="margin-top: 12px;">
+              Interactive visual views of your actual roadmap progress, Vision Lab composition, six-stage trajectory, and quote library themes — animated on load and scrubbable on hover.
+            </p>
+          </div>
+          <button id="replayCharts" type="button" class="btn btn-secondary btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>Replay graphs</span>
+          </button>
+        </div>
+
+        <!-- Row 1: 2/3 Project Execution Bar Graph + 1/3 Archive Breakdown Donut -->
+        <div class="data-grid-top">
+          <div class="card reveal">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Project roadmap progress</h3>
+                <p class="panel-caption">Click any initiative to inspect its four milestones</p>
+              </div>
+              <div class="filter-row" role="tablist" aria-label="Filter projects by status">
+                <button class="filter-btn active" data-proj-filter="all" type="button">All (6)</button>
+                <button class="filter-btn" data-proj-filter="Live" type="button">Live</button>
+                <button class="filter-btn" data-proj-filter="In Progress" type="button">In progress</button>
+                <button class="filter-btn" data-proj-filter="Planned" type="button">Planned</button>
+              </div>
+            </div>
+            <div id="projectBars" class="project-bars"></div>
+          </div>
+
+          <div class="card reveal">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Archive composition</h3>
+                <p id="donutCaption" class="panel-caption">30 published items across 4 formats</p>
+              </div>
+              <div class="filter-row" role="tablist" aria-label="Toggle donut dataset">
+                <button class="filter-btn active" data-donut-mode="all" type="button">All</button>
+                <button class="filter-btn" data-donut-mode="lab" type="button">Lab</button>
+              </div>
+            </div>
+            <div class="donut-layout">
+              <div class="donut-svg-wrap">
+                <svg id="donutSvg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Animated ring chart showing portfolio archive breakdown"></svg>
+                <div class="donut-center">
+                  <div class="donut-num" id="donutTotal">30</div>
+                  <div class="donut-lbl" id="donutLabel">Total items</div>
+                </div>
+              </div>
+              <div id="donutLegend" class="legend-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Long-Horizon Trajectory Line Graph + Ranked Quote Themes -->
+        <div class="data-grid-bottom">
+          <div class="card reveal">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Six-stage horizon trajectory</h3>
+                <p class="panel-caption">Conceptual progression from the About journey timeline · hover any node</p>
+              </div>
+              <span class="mono" style="font-size:12px; color:var(--text-muted);">Stages 01–06</span>
+            </div>
+            <div class="line-chart-wrap">
+              <svg id="trajectorySvg" class="line-chart-svg" viewBox="0 0 680 260" role="img" aria-label="Animated line and area graph representing the six stages of Shamim Ahmed's founder journey"></svg>
+            </div>
+            <div class="chart-readout" id="trajectoryReadout">
+              <span class="cr-stage" id="trStage">05 · Today</span>
+              <span class="cr-title" id="trTitle">A living headquarters</span>
+              <span class="cr-desc" id="trDesc">A single home where brands, writings, ideas, and future projects live and grow together</span>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Quote library by theme</h3>
+                <p class="panel-caption">18 original quotes across 12 themes · click to filter library</p>
+              </div>
+              <span class="mono" style="font-size:12px; color:var(--accent);">Top: Vision & Purpose</span>
+            </div>
+            <div id="quoteRankList" class="rank-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BRAND ECOSYSTEM — 7 Live Published Ventures
+         =================================================================== -->
+    <section id="brands" class="section">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-tick">03</span><span>Brand ecosystem</span></div>
+            <h2 class="h2" style="margin-top: 8px;">Seven ventures, one standard</h2>
+            <p class="section-sub" style="margin-top: 12px;">
+              A portfolio of ventures across software, infrastructure, commerce, education, health, and culture. Select any brand to read its monograph.
+            </p>
+          </div>
+          <span class="mono" style="font-size:12px; color:var(--text-muted);">7 published routes · 0 broken links</span>
+        </div>
+
+        <div id="brandsGrid" class="brands-grid"></div>
+
+        <div class="audit-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent); margin-top:2px;" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path>
+          </svg>
+          <div>
+            <strong>Audit fix applied:</strong> On the current live site, the home page lists <span class="mono">BlossomVault</span> as card #1 even though <span class="mono">/brands/blossomvault</span> returns 404, while <span class="mono">Vervifa</span> and <span class="mono">Wave X</span> are missing from home. This redesign shows all 7 verified working ventures consistently and reconciles the count from "Eight / 7 / 6" to 7 published brands.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABOUT, MISSION, VALUES & JOURNEY TIMELINE
+         =================================================================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span class="eyebrow-tick">04</span><span>About the founder</span></div>
+          <h2 class="h2">A single idea, built to endure</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="prose reveal">
+            <p>Shamim Ahmed is a founder, entrepreneur, and author whose work spans a growing ecosystem of brands, research notes, and written works. His practice is anchored in a simple conviction: every remarkable journey begins with a single idea protected long enough to mature.</p>
+            <p>Across technology, commerce, education, and culture, he builds ventures favoring depth over noise, restraint over excess, and long-term meaning over short-term momentum.</p>
+            <p>Alongside business, he writes stories, poems, and aphorisms exploring love, memory, resilience, and the quiet spaces between people.</p>
+            <div style="margin-top:8px;">
+              <div class="eyebrow" style="margin-bottom:8px;"><span>Core values</span></div>
+              <div id="valuesWrap" class="values-wrap"></div>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <blockquote class="quote-feature">
+              “Every remarkable journey begins with a single idea. My purpose is to transform ideas into meaningful experiences that create lasting value for people, communities, and generations.”
+            </blockquote>
+            <div class="mv-grid">
+              <div class="card">
+                <div class="eyebrow" style="margin-bottom:8px;"><span class="eyebrow-tick">Mission</span></div>
+                <p style="margin:0; font-size:14px; color:var(--text-secondary); line-height:1.6;">
+                  Transform bold ideas into enduring institutions — building brands, writings, and systems that create meaningful value for generations to come.
+                </p>
+              </div>
+              <div class="card">
+                <div class="eyebrow" style="margin-bottom:8px;"><span class="eyebrow-tick">Vision</span></div>
+                <p style="margin:0; font-size:14px; color:var(--text-secondary); line-height:1.6;">
+                  A standard where vision and innovation stay inseparable — ventures built not for a season, but to endure and elevate expectations for decades.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="timelineGrid" class="timeline-grid reveal"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VISION LAB — 8 Real Ideas, Prototypes, Research & Notes
+         =================================================================== -->
+    <section id="vision-lab" class="section">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-tick">05</span><span>Vision lab</span></div>
+            <h2 class="h2" style="margin-top: 8px;">What comes next</h2>
+            <p class="section-sub" style="margin-top: 12px;">
+              A working archive of concepts, prototypes, research studies, and innovation notes kept intentionally open.
+            </p>
+          </div>
+          <div class="filter-row" role="tablist" aria-label="Filter vision lab items">
+            <button class="filter-btn active" data-lab-filter="all" type="button">All (8)</button>
+            <button class="filter-btn" data-lab-filter="Business Idea" type="button">Business idea</button>
+            <button class="filter-btn" data-lab-filter="Startup Concept" type="button">Startup concept</button>
+            <button class="filter-btn" data-lab-filter="Research" type="button">Research</button>
+            <button class="filter-btn" data-lab-filter="Innovation Note" type="button">Note</button>
+          </div>
+        </div>
+
+        <div id="labGrid" class="cards-grid-2"></div>
+
+        <div class="vault-row">
+          <div class="vault-card">
+            <span class="mono" style="font-size:12px; color:var(--text-muted);">Document</span>
+            <strong style="font-weight:500; font-size:14px;">Founding Principles</strong>
+            <span style="font-size:13px; color:var(--text-secondary);">Operating philosophy of the ecosystem</span>
+          </div>
+          <div class="vault-card">
+            <span class="mono" style="font-size:12px; color:var(--text-muted);">Document</span>
+            <strong style="font-weight:500; font-size:14px;">Brand Standards</strong>
+            <span style="font-size:13px; color:var(--text-secondary);">Design and voice guidelines across ventures</span>
+          </div>
+          <div class="vault-card">
+            <span class="mono" style="font-size:12px; color:var(--text-muted);">Roadmap</span>
+            <strong style="font-weight:500; font-size:14px;">Innovation Roadmap</strong>
+            <span style="font-size:13px; color:var(--text-secondary);">Living map of what is being explored next</span>
+          </div>
+          <div class="vault-card">
+            <span class="mono" style="font-size:12px; color:var(--text-muted);">Archive</span>
+            <strong style="font-weight:500; font-size:14px;">Research Notes</strong>
+            <span style="font-size:13px; color:var(--text-secondary);">Evolving archive of studies and observations</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         LITERARY WORKS & QUOTE LIBRARY
+         =================================================================== -->
+    <section id="library" class="section">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-tick">06</span><span>Literary works & quotes</span></div>
+            <h2 class="h2" style="margin-top: 8px;">Words that stay</h2>
+            <p class="section-sub" style="margin-top: 12px;">
+              Stories, poems, quote collections, and 18 original lines exploring vision, trust, love, and endurance.
+            </p>
+          </div>
+          <div class="filter-row" role="tablist" aria-label="Filter literary works">
+            <button class="filter-btn active" data-work-filter="all" type="button">All (9)</button>
+            <button class="filter-btn" data-work-filter="Story" type="button">Story</button>
+            <button class="filter-btn" data-work-filter="Poem" type="button">Poem</button>
+            <button class="filter-btn" data-work-filter="Quote Collection" type="button">Quote collection</button>
+          </div>
+        </div>
+
+        <div id="worksGrid" class="cards-grid-3"></div>
+
+        <div style="margin-top: 64px;" id="quotesBlock">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Quote library</h3>
+              <p class="panel-caption" id="quotesCaption">Showing all 18 original quotes</p>
+            </div>
+            <div id="quoteThemeChips" class="filter-row"></div>
+          </div>
+          <div id="quotesGrid" class="cards-grid-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         JOURNAL — 6 Essays
+         =================================================================== -->
+    <section id="journal" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span class="eyebrow-tick">07</span><span>Journal</span></div>
+          <h2 class="h2">Notes from the long view</h2>
+          <p class="section-sub">Essays on building, writing, design, and the discipline of patience.</p>
+        </div>
+        <div id="journalGrid" class="cards-grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT & MEDIA KIT
+         =================================================================== -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-tick">08</span><span>Contact & media kit</span></div>
+          <h2 class="h2" style="margin-top: 8px;">Start a meaningful conversation</h2>
+          <p class="section-sub" style="margin-top: 12px;">
+            Partnerships, ideas, speaking, writing, or a direct note — share a little context so the right response can find you.
+          </p>
+
+          <div class="card" style="margin-top: 24px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+              <span style="font-size:13px; color:var(--text-secondary);">Direct email</span>
+              <a href="mailto:shamimstr2314@gmail.com" class="mono" style="font-size:13px; color:var(--text);">shamimstr2314@gmail.com</a>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+              <span style="font-size:13px; color:var(--text-secondary);">Instagram</span>
+              <a href="https://www.instagram.com/shamim_ahmed1233?igsh=MTg4b2pieDJyZXoxYg==" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:13px; color:var(--accent);">@shamim_ahmed1233</a>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <span style="font-size:13px; color:var(--text-secondary);">Media kit</span>
+              <button id="mediaKitOpen" type="button" class="mono" style="font-size:13px; color:var(--accent);">View 8 brand assets</button>
+            </div>
+          </div>
+
+          <p style="margin-top:16px; font-size:13px; color:var(--text-muted);">
+            Reconciled from the live site: removed dead <span class="mono">#</span> social links and unified the footer email (<span class="mono">shamimstr2314@gmail.com</span>). Update to <span class="mono">hello@shamimahmed.com</span> once domain mail is active.
+          </p>
+        </div>
+
+        <form id="contactForm" class="card reveal" novalidate>
+          <div class="form-field">
+            <label for="cName" class="form-label">Name</label>
+            <input id="cName" class="form-input" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-field">
+            <label for="cEmail" class="form-label">Email</label>
+            <input id="cEmail" class="form-input" type="email" placeholder="you@domain.com" required />
+          </div>
+          <div class="form-field">
+            <label for="cMsg" class="form-label">What would you like to discuss?</label>
+            <textarea id="cMsg" class="form-textarea" placeholder="Share context, timeline, or question" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send message</button>
+          <div id="formSuccess" class="form-success" role="status">
+            Preview confirmation: message validated. Wire this form to your email API or Formspree endpoint when deploying.
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-link">
+            <span class="brand-mark" aria-hidden="true">SA</span>
+            <span>Shamim Ahmed</span>
+          </div>
+          <p style="margin:12px 0 0; font-size:14px; color:var(--text-secondary); max-width:24rem;">
+            Where Vision Meets Innovation. Founder, entrepreneur, and author building for decades.
+          </p>
+        </div>
+        <div>
+          <div class="mono" style="font-size:12px; color:var(--text-muted);">Explore</div>
+          <div class="footer-links">
+            <a href="#metrics">Portfolio data</a>
+            <a href="#brands">Brands (7)</a>
+            <a href="#about">About & journey</a>
+            <a href="#vision-lab">Vision lab (8)</a>
+            <a href="#library">Literary works (9)</a>
+            <a href="#journal">Journal (6)</a>
+          </div>
+        </div>
+        <div>
+          <div class="mono" style="font-size:12px; color:var(--text-muted);">Connect</div>
+          <div class="footer-links">
+            <a href="mailto:shamimstr2314@gmail.com">shamimstr2314@gmail.com</a>
+            <a href="https://www.instagram.com/shamim_ahmed1233?igsh=MTg4b2pieDJyZXoxYg==" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <button type="button" id="footerMediaKit">Media kit</button>
+            <button type="button" id="footerSearch">Search index</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Shamim Ahmed. All rights reserved.</span>
+        <span>Redesigned with unslop · Credit: Damir Sokolovsky (@heydamir)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FULL INDEX MENU OVERLAY (Solid opaque surface — zero bleed-through)
+       ===================================================================== -->
+  <div id="menuOverlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="Full navigation index">
+    <div class="menu-header">
+      <div class="container header-inner">
+        <span class="brand-link">
+          <span class="brand-mark" aria-hidden="true">SA</span>
+          <span>Shamim Ahmed</span>
+        </span>
+        <button id="menuClose" class="icon-btn" type="button" aria-label="Close navigation index">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+          </svg>
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+    <div class="container menu-body">
+      <div class="menu-list" id="menuLinks">
+        <a href="#top" class="menu-link"><span class="menu-link-left"><span class="menu-idx">01</span><span class="menu-title">Home</span></span><span class="menu-sub">Digital headquarters</span></a>
+        <a href="#metrics" class="menu-link"><span class="menu-link-left"><span class="menu-idx">02</span><span class="menu-title">Portfolio data</span></span><span class="menu-sub">Motion graphs & roadmap</span></a>
+        <a href="#brands" class="menu-link"><span class="menu-link-left"><span class="menu-idx">03</span><span class="menu-title">Brands</span></span><span class="menu-sub">7 published ventures</span></a>
+        <a href="#about" class="menu-link"><span class="menu-link-left"><span class="menu-idx">04</span><span class="menu-title">About</span></span><span class="menu-sub">Story, mission & timeline</span></a>
+        <a href="#vision-lab" class="menu-link"><span class="menu-link-left"><span class="menu-idx">05</span><span class="menu-title">Vision lab</span></span><span class="menu-sub">8 ideas & research</span></a>
+        <a href="#library" class="menu-link"><span class="menu-link-left"><span class="menu-idx">06</span><span class="menu-title">Literary works</span></span><span class="menu-sub">9 works & 18 quotes</span></a>
+        <a href="#journal" class="menu-link"><span class="menu-link-left"><span class="menu-idx">07</span><span class="menu-title">Journal</span></span><span class="menu-sub">6 essays</span></a>
+        <a href="#contact" class="menu-link"><span class="menu-link-left"><span class="menu-idx">08</span><span class="menu-title">Contact</span></span><span class="menu-sub">Email & media kit</span></a>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:24px; justify-content:flex-start;">
+        <div>
+          <div class="mono" style="font-size:12px; color:var(--accent); margin-bottom:12px;">The motto</div>
+          <p class="serif" style="margin:0; font-size:32px; line-height:1.15; color:var(--text);">Where Vision Meets Innovation</p>
+          <p style="margin:16px 0 0; font-size:15px; line-height:1.6; color:var(--text-secondary);">
+            Every remarkable journey begins with a single idea. My purpose is to transform ideas into meaningful experiences that create lasting value for people, communities, and generations.
+          </p>
+        </div>
+        <div class="card">
+          <div class="mono" style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Verified channels</div>
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
+            <a href="mailto:shamimstr2314@gmail.com" style="color:var(--text);">shamimstr2314@gmail.com</a>
+            <a href="https://www.instagram.com/shamim_ahmed1233?igsh=MTg4b2pieDJyZXoxYg==" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Instagram (@shamim_ahmed1233)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SEARCH MODAL (⌘K) — Opaque backdrop, instant client-side filtering
+       ===================================================================== -->
+  <div id="searchOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Global portfolio search">
+    <div class="modal-box">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted);" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="Search brands, projects, works, quotes, ideas" autocomplete="off" />
+        <button id="searchClose" class="kbd" type="button" aria-label="Close search">Esc</button>
+      </div>
+      <div id="searchResults" class="modal-body" style="padding:12px;"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DETAIL READER MODAL (Brands, Literary Works, Journal, Media Kit)
+       ===================================================================== -->
+  <div id="detailOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div id="detailMeta" class="mono" style="font-size:12px; color:var(--accent);"></div>
+          <h3 id="detailTitle" class="serif" style="margin:4px 0 0; font-size:24px; font-weight:400; color:var(--text);"></h3>
+        </div>
+        <button id="detailClose" class="icon-btn" type="button" aria-label="Close detail view">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="detailBody" class="modal-body prose"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       REAL DATA — Extracted verbatim from shamim-ahmed-website.vercel.app
+       Zero fabricated stats or placeholder quotes.
+       ===================================================================== */
+    const BRANDS = [
+      {
+        id: 'companio', initial: 'C', name: 'Companio', sector: 'Software & AI',
+        tagline: 'Technology that stands beside you',
+        story: 'Companio was built to make advanced technology feel human — a companion that amplifies people rather than replacing them.',
+        project: 'Companio Intelligence Platform', progress: 65, status: 'In Progress',
+        orbit: { r: 108, angle: -25 }
+      },
+      {
+        id: 'proxygo', initial: 'P', name: 'ProxyGo', sector: 'Privacy & Infrastructure',
+        tagline: 'Move freely. Stay private.',
+        story: 'ProxyGo emerged from a simple principle: privacy is not a luxury, it is a right — delivered through fast, reliable, elegant infrastructure.',
+        project: 'ProxyGo Global Network', progress: 48, status: 'In Progress',
+        orbit: { r: 136, angle: 35 }
+      },
+      {
+        id: 'indian-public-school', initial: 'I', name: 'Indian Public School', sector: 'Education',
+        tagline: 'Educating minds. Shaping futures.',
+        story: 'Indian Public School reimagines education as the highest form of nation-building — where character, curiosity, and excellence are cultivated together.',
+        project: 'IPS Flagship Campus', progress: 20, status: 'Planned',
+        orbit: { r: 164, angle: 112 }
+      },
+      {
+        id: 'trendora', initial: 'T', name: 'Trendora', sector: 'E-Commerce & Retail',
+        tagline: 'The future of considered commerce',
+        story: 'Trendora is a modern commerce brand built on taste — curating products that balance desirability with responsibility.',
+        project: null, progress: null, status: 'Live',
+        orbit: { r: 136, angle: 178 }
+      },
+      {
+        id: 'vervifa', initial: 'V', name: 'Vervifa', sector: 'Health & Nutrition',
+        tagline: 'Energy, refined',
+        story: 'Vervifa reimagines vitality — nutrition and energy products crafted with science, clarity, and elegance.',
+        project: null, progress: null, status: 'Live',
+        orbit: { r: 164, angle: 238 }
+      },
+      {
+        id: 'wave-x', initial: 'W', name: 'Wave X', sector: 'Emerging Technology',
+        tagline: 'Riding the next frontier',
+        story: 'Wave X is the frontier lab of the ecosystem — exploring the technologies and experiences of the next decade.',
+        project: 'Wave X Frontier Lab', progress: 12, status: 'Planned',
+        orbit: { r: 196, angle: 294 }
+      },
+      {
+        id: 'zigzag', initial: 'Z', name: 'ZigZag', sector: 'Media & Culture',
+        tagline: 'Bold moves for a restless generation',
+        story: 'ZigZag celebrates the unconventional — a media brand for those who move differently and think boldly.',
+        project: null, progress: null, status: 'Live',
+        orbit: { r: 108, angle: 82 }
+      }
+    ];
+
+    const PROJECTS = [
+      {
+        title: 'The Digital Headquarters', category: 'Platform', status: 'Live', pct: 100,
+        desc: 'This living ecosystem — the single home for every venture, idea, and work.',
+        milestones: ['Foundation & identity', 'Full ecosystem structure', 'Content system', 'Continuous growth']
+      },
+      {
+        title: 'The First Anthology', category: 'Publishing', status: 'In Progress', pct: 72,
+        desc: 'A collected volume of stories, poems, and quotes from the literary works.',
+        milestones: ['Manuscript curation', 'Editorial design', 'Print production', 'Release']
+      },
+      {
+        title: 'Companio Intelligence Platform', category: 'Software', status: 'In Progress', pct: 65,
+        desc: 'The core intelligent assistant platform that powers the Companio experience.',
+        milestones: ['Core platform architecture', 'Adaptive workflows', 'Integration ecosystem', 'Public launch']
+      },
+      {
+        title: 'ProxyGo Global Network', category: 'Infrastructure', status: 'In Progress', pct: 48,
+        desc: 'A high-performance, privacy-first global network backbone.',
+        milestones: ['Backbone deployment', 'Zero-knowledge architecture', 'Independent audits', 'Enterprise APIs']
+      },
+      {
+        title: 'IPS Flagship Campus', category: 'Education', status: 'Planned', pct: 20,
+        desc: 'The founding campus establishing the Indian Public School learning philosophy.',
+        milestones: ['Curriculum framework', 'Faculty & leadership', 'Campus build', 'First cohort']
+      },
+      {
+        title: 'Wave X Frontier Lab', category: 'Emerging Tech', status: 'Planned', pct: 12,
+        desc: 'A dedicated lab for prototyping the technologies of the next decade.',
+        milestones: ['Research charter', 'First prototypes', 'Strategic partners', 'Product spin-outs']
+      }
+    ];
+
+    const JOURNEY = [
+      { idx: '01', phase: 'The beginning', title: 'A single idea', score: 16, desc: 'Every venture in this ecosystem traces back to one belief — that ideas, treated with care, become institutions.' },
+      { idx: '02', phase: 'Foundation', title: 'First ventures', score: 34, desc: 'The earliest brands take shape, establishing the principles of vision, purpose, and excellence.' },
+      { idx: '03', phase: 'Expansion', title: 'The ecosystem grows', score: 56, desc: 'Distinct brands emerge across industries, each built with the same standard of elegance and intent.' },
+      { idx: '04', phase: 'The vault', title: 'Ideas & writing', score: 70, desc: 'Innovation research and literary works become a permanent part of the headquarters.' },
+      { idx: '05', phase: 'Today', title: 'A living headquarters', score: 82, desc: 'A single home where brands, writings, ideas, and future projects live and grow together.' },
+      { idx: '06', phase: 'The horizon', title: 'Built for decades', score: 96, desc: 'A long-term vision designed to endure and expand for twenty years and beyond, without compromise.' }
+    ];
+
+    const VALUES = [
+      'Vision', 'Innovation', 'Purpose', 'Elegance', 'Authenticity',
+      'Creativity', 'Long-term thinking', 'Excellence', 'Meaningful impact'
+    ];
+
+    const VISION_LAB = [
+      { type: 'Business Idea', status: 'Concept', title: 'The Curated Commerce Protocol', desc: 'A trust-first framework for e-commerce where curation, provenance, and taste are the primary product.', tags: ['Commerce', 'Trust', 'Design'] },
+      { type: 'Startup Concept', status: 'Prototype', title: 'Human-First AI Companion', desc: 'An intelligent assistant designed around dignity and augmentation rather than replacement.', tags: ['AI', 'Software', 'Human'] },
+      { type: 'Research', status: 'Ongoing', title: 'The Longevity of Brands', desc: 'A study of what allows brands to endure for decades — the patterns behind timeless institutions.', tags: ['Strategy', 'Brand', 'Legacy'] },
+      { type: 'Innovation Note', status: 'Note', title: 'Privacy as a Default', desc: 'Notes on designing infrastructure where privacy is the baseline, not a premium feature.', tags: ['Privacy', 'Infrastructure'] },
+      { type: 'Research', status: 'Ongoing', title: 'Education for a Changing World', desc: 'Exploring holistic models that prepare learners for uncertainty, creativity, and character.', tags: ['Education', 'Future'] },
+      { type: 'Innovation Note', status: 'Note', title: 'The Elegant Interface', desc: 'On the principle that the best technology disappears — interfaces that feel inevitable.', tags: ['Design', 'Product'] },
+      { type: 'Startup Concept', status: 'Concept', title: 'Frontier Experience Lab', desc: 'A studio dedicated to prototyping the human experiences of the next decade of technology.', tags: ['Frontier', 'Experience'] },
+      { type: 'Business Idea', status: 'Concept', title: 'The Slow Media Thesis', desc: 'A media model built on depth and permanence instead of volume and virality.', tags: ['Media', 'Culture'] }
+    ];
+
+    const WORKS = [
+      { type: 'Story', year: '2024', time: '14 min listed', title: 'The Girl I Could Never Stop Loving', excerpt: 'Some people do not leave. They simply move into the rooms of your memory and rearrange the furniture of your heart.', note: 'Live site currently shows this opening excerpt only; full manuscript can be inserted here when ready.' },
+      { type: 'Story', year: '2024', time: '11 min listed', title: 'A Soul I Could Never Call Mine', excerpt: 'We were two languages that understood each other perfectly and could never quite be spoken together.', note: 'Intimate study on connection and distance — ready for full text publication.' },
+      { type: 'Poem', year: '2023', time: '2 min', title: 'She Was My World', excerpt: 'She was my world — not a place I visited, but the ground I stood upon.', note: 'Published poem from the 2023 collection.' },
+      { type: 'Poem', year: '2023', time: '2 min', title: 'Unspoken Love', excerpt: 'The loudest things I ever felt were the ones I never said.', note: 'Published poem from the 2023 collection.' },
+      { type: 'Poem', year: '2023', time: '3 min', title: 'Rain After the Rain', excerpt: 'There is a rain that falls after the rain — softer, kinder, washing what the storm forgot.', note: 'Published poem from the 2023 collection.' },
+      { type: 'Poem', year: '2024', time: '3 min', title: 'Sanctuary of Serenity', excerpt: 'I built a sanctuary where the noise cannot follow, and named it my own mind.', note: 'Published poem from the 2024 collection.' },
+      { type: 'Quote Collection', year: '2024', time: '6 min', title: 'Fresh Words, Expressed Rarely', excerpt: 'The rarest words are the ones we mean completely.', note: 'Curated aphorism collection on sincerity and restraint.' },
+      { type: 'Quote Collection', year: '2024', time: '5 min', title: 'Trust, but Rarely', excerpt: 'Trust is a currency best spent slowly and never counterfeited.', note: 'Curated lines on trust and long-term relationships.' },
+      { type: 'Quote Collection', year: '2024', time: '5 min', title: 'The Last Thought', excerpt: 'The last thought of the day writes the first line of tomorrow.', note: 'Evening reflections on focus and intent.' }
+    ];
+
+    const QUOTES = [
+      { theme: 'Vision', text: 'Where vision meets innovation, ordinary ideas become enduring institutions.' },
+      { theme: 'Vision', text: 'Every remarkable journey begins with a single idea — protected long enough to grow.' },
+      { theme: 'Long-term Thinking', text: 'Build for decades, and the years will take care of themselves.' },
+      { theme: 'Elegance', text: 'Elegance is not what you add; it is what you have the courage to remove.' },
+      { theme: 'Authenticity', text: 'The rarest words are the ones we mean completely.' },
+      { theme: 'Trust', text: 'Trust is a currency best spent slowly and never counterfeited.' },
+      { theme: 'Innovation', text: 'Innovation is disciplined curiosity, given permission to build.' },
+      { theme: 'Purpose', text: 'Purpose is the difference between a business and a legacy.' },
+      { theme: 'Excellence', text: 'Excellence is a habit disguised as a moment.' },
+      { theme: 'Love', text: 'The loudest things I ever felt were the ones I never said.' },
+      { theme: 'Serenity', text: 'A calm mind is the most valuable real estate you will ever own.' },
+      { theme: 'Creativity', text: 'Create things that matter, and time will make them beautiful.' },
+      { theme: 'Reflection', text: 'The last thought of the day writes the first line of tomorrow.' },
+      { theme: 'Long-term Thinking', text: 'Speed impresses; endurance transforms.' },
+      { theme: 'Purpose', text: 'Do not chase attention. Build something worth returning to.' },
+      { theme: 'Purpose', text: 'Meaning is the only luxury that never depreciates.' },
+      { theme: 'Vision', text: 'Vision without craft is a wish; craft without vision is a chore.' },
+      { theme: 'Elegance', text: 'Restraint is the signature of confidence.' }
+    ];
+
+    const JOURNAL = [
+      { topic: 'Philosophy', time: '7 min', title: 'Building for Decades, Not Quarters', summary: 'Why the most valuable thing a founder can cultivate is patience — and how long-term thinking changes every decision.' },
+      { topic: 'Design', time: '5 min', title: 'The Discipline of Elegance', summary: 'Elegance is not decoration. It is the result of relentless subtraction until only what matters remains.' },
+      { topic: 'Vision', time: '6 min', title: 'It All Begins With a Single Idea', summary: 'On the fragile, powerful moment when an idea first arrives — and what it deserves from us.' },
+      { topic: 'Writing', time: '4 min', title: 'Why I Write', summary: 'Between building brands and shaping ideas, writing is how I remember what all of it is for.' },
+      { topic: 'Business', time: '8 min', title: 'Trust as Architecture', summary: 'Trust is not a marketing outcome. It is a structural decision made a thousand small times.' },
+      { topic: 'Strategy', time: '6 min', title: 'The Ecosystem Mindset', summary: 'How separate ventures become something greater when they share values instead of just a founder.' }
+    ];
+
+    const MEDIA_KIT = [
+      { kind: 'Logo', title: 'Primary Logo', spec: 'SVG · PNG · 2.4 MB' },
+      { kind: 'Logo', title: 'Monogram Mark', spec: 'SVG · PNG · 0.8 MB' },
+      { kind: 'Document', title: 'Brand Guidelines', spec: 'PDF · 6.1 MB' },
+      { kind: 'Photography', title: 'Founder Portraits', spec: 'ZIP · JPG · 48 MB' },
+      { kind: 'Template', title: 'Business Card Templates', spec: 'PDF · AI · 3.2 MB' },
+      { kind: 'Template', title: 'Presentation Template', spec: 'KEY · PPTX · 12 MB' },
+      { kind: 'Template', title: 'Social Media Kit', spec: 'ZIP · 9.4 MB' },
+      { kind: 'Document', title: 'Press Biography', spec: 'PDF · DOCX · 0.4 MB' }
+    ];
+
+    /* =====================================================================
+       THEME TOGGLE
+       ===================================================================== */
+    const htmlEl = document.documentElement;
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', next);
+      document.getElementById('themeIcon').innerHTML = next === 'dark'
+        ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>'
+        : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>';
+    });
+
+    /* =====================================================================
+       HERO MOTION GRAPHIC: ECOSYSTEM CONSTELLATION
+       Gentle, poised orbital rotation + interactive hover/click readout
+       ===================================================================== */
+    const spokesG = document.getElementById('orbitSpokes');
+    const nodesG = document.getElementById('orbitNodes');
+    const ctDot = document.getElementById('ctDot');
+    const ctTitle = document.getElementById('ctTitle');
+    const ctDesc = document.getElementById('ctDesc');
+    const ctMetric = document.getElementById('ctMetric');
+    const toggleOrbitBtn = document.getElementById('toggleOrbit');
+    const CX = 280, CY = 238;
+    let orbitPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let orbitOffset = 0;
+    let selectedBrandId = null;
+
+    if (orbitPaused) toggleOrbitBtn.textContent = 'Resume motion';
+
+    function setConstellationReadout(b) {
+      if (!b) {
+        ctDot.className = 'status-dot positive';
+        ctTitle.textContent = 'Digital Headquarters';
+        ctDesc.textContent = 'Hover or select any venture node to inspect its sector and roadmap status';
+        ctMetric.textContent = '7 / 7 live';
+        return;
+      }
+      ctDot.className = 'status-dot ' + (b.status === 'Live' ? 'positive' : b.status === 'Planned' ? 'muted' : '');
+      ctTitle.textContent = b.name;
+      ctDesc.textContent = b.sector + ' — ' + b.tagline;
+      ctMetric.textContent = b.progress !== null ? b.progress + '% roadmap' : 'Live';
+    }
+
+    function createOrbitSVG() {
+      spokesG.innerHTML = '';
+      nodesG.innerHTML = '';
+      BRANDS.forEach((b) => {
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('data-id', b.id);
+        line.setAttribute('x1', CX);
+        line.setAttribute('y1', CY);
+        line.setAttribute('stroke', 'var(--border-strong)');
+        line.setAttribute('stroke-width', '1');
+        spokesG.appendChild(line);
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('data-id', b.id);
+        g.setAttribute('role', 'button');
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('aria-label', b.name + ', ' + b.sector);
+        g.style.cursor = 'pointer';
+
+        const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        halo.setAttribute('r', '22');
+        halo.setAttribute('fill', 'transparent');
+        halo.setAttribute('stroke', 'transparent');
+        halo.setAttribute('stroke-width', '1');
+
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('r', b.progress !== null ? '13' : '11');
+        dot.setAttribute('fill', 'var(--surface)');
+        dot.setAttribute('stroke', b.id === 'companio' || b.id === 'proxygo' ? 'var(--accent)' : 'var(--border-strong)');
+        dot.setAttribute('stroke-width', b.id === 'companio' || b.id === 'proxygo' ? '1.5' : '1');
+
+        const letter = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        letter.setAttribute('text-anchor', 'middle');
+        letter.setAttribute('dominant-baseline', 'central');
+        letter.setAttribute('font-family', 'var(--font-display)');
+        letter.setAttribute('font-size', '12');
+        letter.setAttribute('fill', 'var(--text)');
+        letter.textContent = b.initial;
+
+        const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        lbl.setAttribute('x', '0');
+        lbl.setAttribute('y', '26');
+        lbl.setAttribute('text-anchor', 'middle');
+        lbl.setAttribute('font-family', 'var(--font-sans)');
+        lbl.setAttribute('font-size', '12');
+        lbl.setAttribute('fill', 'var(--text-secondary)');
+        lbl.textContent = b.name === 'Indian Public School' ? 'IPS' : b.name;
+
+        g.appendChild(halo);
+        g.appendChild(dot);
+        g.appendChild(letter);
+        g.appendChild(lbl);
+
+        const enter = () => {
+          selectedBrandId = b.id;
+          halo.setAttribute('stroke', 'var(--accent-border)');
+          dot.setAttribute('stroke', 'var(--accent)');
+          line.setAttribute('stroke', 'var(--accent)');
+          setConstellationReadout(b);
+        };
+        const leave = () => {
+          selectedBrandId = null;
+          halo.setAttribute('stroke', 'transparent');
+          dot.setAttribute('stroke', b.id === 'companio' || b.id === 'proxygo' ? 'var(--accent)' : 'var(--border-strong)');
+          line.setAttribute('stroke', 'var(--border-strong)');
+          setConstellationReadout(null);
+        };
+        g.addEventListener('mouseenter', enter);
+        g.addEventListener('focus', enter);
+        g.addEventListener('mouseleave', leave);
+        g.addEventListener('blur', leave);
+        g.addEventListener('click', () => openBrandModal(b));
+        g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBrandModal(b); } });
+
+        nodesG.appendChild(g);
+      });
+      positionOrbitNodes();
+    }
+
+    function positionOrbitNodes() {
+      const radii = [118, 162, 134, 174, 128, 172, 136];
+      BRANDS.forEach((b, i) => {
+        const baseAngle = -90 + (i * 360) / BRANDS.length;
+        const r = radii[i % radii.length];
+        const rad = ((baseAngle + orbitOffset) * Math.PI) / 180;
+        const x = CX + Math.cos(rad) * r;
+        const y = CY + Math.sin(rad) * (r * 0.88);
+        const line = spokesG.querySelector(`line[data-id="${b.id}"]`);
+        const g = nodesG.querySelector(`g[data-id="${b.id}"]`);
+        if (line) { line.setAttribute('x2', x.toFixed(1)); line.setAttribute('y2', y.toFixed(1)); }
+        if (g) { g.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`); }
+      });
+    }
+
+    let lastTs = 0;
+    function tickOrbit(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min((ts - lastTs) / 1000, 0.05);
+      lastTs = ts;
+      if (!orbitPaused && !selectedBrandId) {
+        orbitOffset = (orbitOffset + dt * 6) % 360; // Poised slow drift: 6 deg/sec
+        positionOrbitNodes();
+      }
+      requestAnimationFrame(tickOrbit);
+    }
+
+    toggleOrbitBtn.addEventListener('click', () => {
+      orbitPaused = !orbitPaused;
+      toggleOrbitBtn.textContent = orbitPaused ? 'Resume motion' : 'Pause motion';
+    });
+    document.getElementById('orbitCenter').addEventListener('click', () => {
+      selectedBrandId = null;
+      setConstellationReadout(null);
+    });
+
+    createOrbitSVG();
+    requestAnimationFrame(tickOrbit);
+
+    /* =====================================================================
+       GRAPH 1: PROJECT ROADMAP EXECUTION BARS
+       ===================================================================== */
+    let activeProjFilter = 'all';
+    const expandedProjects = new Set(['The First Anthology']);
+    const projectBarsEl = document.getElementById('projectBars');
+
+    function renderProjectBars(animate = true) {
+      const list = activeProjFilter === 'all' ? PROJECTS : PROJECTS.filter(p => p.status === activeProjFilter);
+      projectBarsEl.innerHTML = '';
+      list.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'proj-row' + (expandedProjects.has(p.title) ? ' expanded' : '');
+        const statusClass = p.status === 'Live' ? 'live' : p.status === 'In Progress' ? 'progress' : 'planned';
+        const statusLabel = p.status === 'In Progress' ? 'In progress' : p.status;
+        btn.innerHTML = `
+          <div class="proj-top">
+            <div class="proj-name-group">
+              <span class="proj-title">${p.title}</span>
+              <span class="proj-cat">${p.category}</span>
+            </div>
+            <span class="proj-status ${statusClass}">${statusLabel}</span>
+            <span class="proj-pct">${p.pct}%</span>
+          </div>
+          <div class="bar-track" aria-hidden="true">
+            <div class="bar-fill ${statusClass}" data-scale="${(p.pct / 100).toFixed(2)}"></div>
+          </div>
+          <div class="proj-milestones">
+            <p class="proj-desc">${p.desc}</p>
+            <div class="milestone-list">
+              ${p.milestones.map((m, mi) => `<div class="milestone-item"><span class="milestone-idx">0${mi + 1}</span><span>${m}</span></div>`).join('')}
+            </div>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          const isOpen = btn.classList.toggle('expanded');
+          if (isOpen) expandedProjects.add(p.title);
+          else expandedProjects.delete(p.title);
+        });
+        projectBarsEl.appendChild(btn);
+      });
+
+      const fills = projectBarsEl.querySelectorAll('.bar-fill');
+      if (animate) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            fills.forEach((f, i) => {
+              f.style.transitionDelay = (i * 50) + 'ms';
+              f.style.transform = `scaleX(${f.dataset.scale})`;
+            });
+          });
+        });
+      } else {
+        fills.forEach((f) => { f.style.transform = `scaleX(${f.dataset.scale})`; });
+      }
+    }
+
+    document.querySelectorAll('[data-proj-filter]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-proj-filter]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeProjFilter = b.dataset.projFilter;
+        renderProjectBars(true);
+      });
+    });
+
+    /* =====================================================================
+       GRAPH 2: ARCHIVE COMPOSITION RING CHART
+       ===================================================================== */
+    const DONUT_DATA = {
+      all: {
+        total: 30, label: 'Total items', caption: '30 published items across 4 formats',
+        series: [
+          { name: 'Literary works', count: 9, color: 'var(--accent)' },
+          { name: 'Vision lab entries', count: 8, color: 'var(--text)' },
+          { name: 'Published brands', count: 7, color: 'var(--text-secondary)' },
+          { name: 'Journal essays', count: 6, color: 'var(--text-muted)' }
+        ]
+      },
+      lab: {
+        total: 8, label: 'Lab entries', caption: '8 Vision Lab entries across 4 disciplines',
+        series: [
+          { name: 'Business idea', count: 2, color: 'var(--accent)' },
+          { name: 'Startup concept', count: 2, color: 'var(--text)' },
+          { name: 'Research', count: 2, color: 'var(--text-secondary)' },
+          { name: 'Innovation note', count: 2, color: 'var(--text-muted)' }
+        ]
+      }
+    };
+    let donutMode = 'all';
+
+    function renderDonut(mode = 'all') {
+      donutMode = mode;
+      const d = DONUT_DATA[mode];
+      const svg = document.getElementById('donutSvg');
+      const legend = document.getElementById('donutLegend');
+      document.getElementById('donutTotal').textContent = d.total;
+      document.getElementById('donutLabel').textContent = d.label;
+      document.getElementById('donutCaption').textContent = d.caption;
+
+      const r = 76;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+      svg.innerHTML = `<circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--surface-raised)" stroke-width="18"></circle>`;
+      legend.innerHTML = '';
+
+      d.series.forEach((s, i) => {
+        const len = (s.count / d.total) * circ;
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', '100');
+        c.setAttribute('cy', '100');
+        c.setAttribute('r', r);
+        c.setAttribute('fill', 'none');
+        c.setAttribute('stroke', s.color);
+        c.setAttribute('stroke-width', '18');
+        c.setAttribute('stroke-dasharray', `${Math.max(len - 3, 2)} ${circ}`);
+        c.setAttribute('stroke-dashoffset', `${-offset}`);
+        c.setAttribute('transform', 'rotate(-90 100 100)');
+        c.style.opacity = '0';
+        c.style.transition = `opacity 450ms var(--ease) ${i * 70}ms, stroke-dasharray 750ms var(--ease)`;
+        svg.appendChild(c);
+        requestAnimationFrame(() => { c.style.opacity = '1'; });
+
+        offset += len;
+        const row = document.createElement('div');
+        row.className = 'legend-row';
+        row.innerHTML = `
+          <span class="legend-swatch" style="background:${s.color};"></span>
+          <span class="legend-name">${s.name}</span>
+          <span class="legend-count">${s.count}</span>
+          <span class="legend-share">${Math.round((s.count / d.total) * 100)}%</span>
+        `;
+        legend.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll('[data-donut-mode]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-donut-mode]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderDonut(b.dataset.donutMode);
+      });
+    });
+
+    /* =====================================================================
+       GRAPH 3: SIX-STAGE HORIZON TRAJECTORY CURVE
+       ===================================================================== */
+    function renderTrajectory() {
+      const svg = document.getElementById('trajectorySvg');
+      const W = 680, H = 260, padL = 44, padR = 24, padT = 24, padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const pts = JOURNEY.map((j, i) => ({
+        x: padL + (plotW * i) / (JOURNEY.length - 1),
+        y: padT + plotH - (j.score / 100) * plotH,
+        ...j
+      }));
+
+      // Smooth cubic Bezier path
+      let lineD = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i], p1 = pts[i + 1];
+        const mx = (p0.x + p1.x) / 2;
+        lineD += ` C ${mx} ${p0.y}, ${mx} ${p1.y}, ${p1.x} ${p1.y}`;
+      }
+      const areaD = lineD + ` L ${pts[pts.length - 1].x} ${padT + plotH} L ${pts[0].x} ${padT + plotH} Z`;
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="trajFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22"></stop>
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        ${[0, 25, 50, 75, 100].map(v => {
+          const y = padT + plotH - (v / 100) * plotH;
+          return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--grid-line)" stroke-width="1"></line>
+                  <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">${v}</text>`;
+        }).join('')}
+        <path id="trajArea" class="fade-area" d="${areaD}" fill="url(#trajFill)"></path>
+        <path id="trajLine" class="draw-path" d="${lineD}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"></path>
+        ${pts.map((p, i) => `
+          <g class="traj-pt" data-idx="${i}" style="cursor:pointer;" tabindex="0" role="button" aria-label="Stage ${p.idx}: ${p.title}">
+            <line x1="${p.x}" y1="${p.y}" x2="${p.x}" y2="${padT + plotH}" stroke="var(--border)" stroke-dasharray="2 4"></line>
+            <circle cx="${p.x}" cy="${p.y}" r="14" fill="transparent"></circle>
+            <circle cx="${p.x}" cy="${p.y}" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"></circle>
+            <text x="${p.x}" y="${H - 14}" text-anchor="middle" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">${p.idx}</text>
+          </g>
+        `).join('')}
+      `;
+
+      const line = svg.querySelector('#trajLine');
+      const area = svg.querySelector('#trajArea');
+      const totalLen = line.getTotalLength();
+      line.style.strokeDasharray = totalLen;
+      line.style.strokeDashoffset = totalLen;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          line.style.strokeDashoffset = '0';
+          area.classList.add('in');
+        });
+      });
+
+      svg.querySelectorAll('.traj-pt').forEach((pt) => {
+        const update = () => {
+          const j = JOURNEY[Number(pt.dataset.idx)];
+          document.getElementById('trStage').textContent = `${j.idx} · ${j.phase}`;
+          document.getElementById('trTitle').textContent = j.title;
+          document.getElementById('trDesc').textContent = j.desc;
+        };
+        pt.addEventListener('mouseenter', update);
+        pt.addEventListener('focus', update);
+        pt.addEventListener('click', update);
+      });
+    }
+
+    /* =====================================================================
+       GRAPH 4: RANKED QUOTE THEME BARS
+       ===================================================================== */
+    function renderQuoteRanks(animate = true) {
+      const counts = {};
+      QUOTES.forEach(q => { counts[q.theme] = (counts[q.theme] || 0) + 1; });
+      const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 7);
+      const max = ranked[0][1];
+      const container = document.getElementById('quoteRankList');
+      container.innerHTML = '';
+
+      ranked.forEach(([theme, count], i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rank-btn';
+        btn.innerHTML = `
+          <span class="rank-name">${theme}</span>
+          <span class="rank-track"><span class="rank-fill ${i === 0 ? 'lead' : ''}" data-scale="${(count / max).toFixed(2)}" style="display:block;"></span></span>
+          <span class="rank-count">${count}</span>
+        `;
+        btn.addEventListener('click', () => {
+          setQuoteFilter(theme);
+          document.getElementById('quotesBlock').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        container.appendChild(btn);
+      });
+
+      const fills = container.querySelectorAll('.rank-fill');
+      if (animate) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            fills.forEach((f, i) => {
+              f.style.transitionDelay = (i * 45) + 'ms';
+              f.style.transform = `scaleX(${f.dataset.scale})`;
+            });
+          });
+        });
+      } else {
+        fills.forEach(f => { f.style.transform = `scaleX(${f.dataset.scale})`; });
+      }
+    }
+
+    /* =====================================================================
+       COUNT-UP STATS (Runs once cleanly, settles on exact integers)
+       ===================================================================== */
+    function runCountUps() {
+      document.querySelectorAll('.count-up').forEach((el) => {
+        const target = Number(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const dur = 750;
+        const start = performance.now();
+        function frame(now) {
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    /* =====================================================================
+       RENDER CONTENT SECTIONS
+       ===================================================================== */
+    function renderBrands() {
+      const grid = document.getElementById('brandsGrid');
+      grid.innerHTML = BRANDS.map((b, i) => `
+        <button type="button" class="brand-card ${i === 0 ? 'featured' : ''}" data-brand="${b.id}">
+          <div class="brand-card-body" style="width:100%; display:flex; flex-direction:column; gap:14px;">
+            <div class="brand-card-top">
+              <span class="brand-monogram" aria-hidden="true">${b.initial}</span>
+              <span class="brand-sector">${b.sector}</span>
+            </div>
+            <div>
+              <h3 class="brand-name">${b.name}</h3>
+              <p class="brand-tagline">${b.tagline}</p>
+            </div>
+          </div>
+          <div class="brand-foot">
+            <span>${b.progress !== null ? b.progress + '% roadmap' : 'Published venture'}</span>
+            <span style="color:var(--accent);">Read monograph →</span>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-brand]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const b = BRANDS.find(x => x.id === el.dataset.brand);
+          if (b) openBrandModal(b);
+        });
+      });
+    }
+
+    function renderAbout() {
+      document.getElementById('valuesWrap').innerHTML = VALUES.map(v => `<span class="value-tag">${v}</span>`).join('');
+      document.getElementById('timelineGrid').innerHTML = JOURNEY.map(j => `
+        <div class="tl-card">
+          <div class="tl-step"><span>${j.idx}</span><span>${j.phase}</span></div>
+          <h3 class="tl-title">${j.title}</h3>
+          <p class="tl-desc">${j.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderLab(filter = 'all') {
+      const list = filter === 'all' ? VISION_LAB : VISION_LAB.filter(v => v.type === filter);
+      document.getElementById('labGrid').innerHTML = list.map(v => `
+        <article class="card card-interactive" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="meta-line">
+            <span>${v.type}</span>
+            <span style="color:${v.status === 'Prototype' ? 'var(--accent)' : 'var(--text-muted)'};">${v.status}</span>
+          </div>
+          <h3 style="margin:0; font-size:17px; font-weight:500; color:var(--text);">${v.title}</h3>
+          <p style="margin:0; font-size:14px; line-height:1.55; color:var(--text-secondary);">${v.desc}</p>
+          <div class="tag-row">${v.tags.map(t => `<span class="tag-quiet">${t}</span>`).join('')}</div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('[data-lab-filter]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-lab-filter]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderLab(b.dataset.labFilter);
+      });
+    });
+
+    function renderWorks(filter = 'all') {
+      const list = filter === 'all' ? WORKS : WORKS.filter(w => w.type === filter);
+      document.getElementById('worksGrid').innerHTML = list.map((w, i) => `
+        <button type="button" class="work-card" data-work-idx="${WORKS.indexOf(w)}">
+          <div class="meta-line">
+            <span>${w.type} · ${w.year}</span>
+            <span>${w.time}</span>
+          </div>
+          <h3 class="work-title">${w.title}</h3>
+          <p class="work-excerpt">${w.excerpt}</p>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-work-idx]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const w = WORKS[Number(el.dataset.workIdx)];
+          openDetailModal(`${w.type} · ${w.year} · ${w.time}`, w.title, `
+            <p style="font-family:var(--font-display); font-size:20px; line-height:1.45; color:var(--text);">“${w.excerpt}”</p>
+            <p>${w.note}</p>
+          `);
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-work-filter]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-work-filter]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderWorks(b.dataset.workFilter);
+      });
+    });
+
+    const uniqueThemes = ['All', ...Array.from(new Set(QUOTES.map(q => q.theme))).sort()];
+    let activeQuoteTheme = 'All';
+
+    function setQuoteFilter(theme) {
+      activeQuoteTheme = theme;
+      document.querySelectorAll('#quoteThemeChips .filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.theme === theme);
+      });
+      const list = theme === 'All' ? QUOTES : QUOTES.filter(q => q.theme === theme);
+      document.getElementById('quotesCaption').textContent = theme === 'All'
+        ? `Showing all ${list.length} original quotes`
+        : `Showing ${list.length} quote${list.length === 1 ? '' : 's'} tagged ${theme}`;
+      document.getElementById('quotesGrid').innerHTML = list.map(q => `
+        <blockquote class="quote-card" style="margin:0;">
+          <p class="quote-text">“${q.text}”</p>
+          <div class="meta-line">
+            <span>${q.theme}</span>
+            <span>Shamim Ahmed</span>
+          </div>
+        </blockquote>
+      `).join('');
+    }
+
+    function initQuoteThemes() {
+      const wrap = document.getElementById('quoteThemeChips');
+      wrap.innerHTML = uniqueThemes.map(t => `<button type="button" class="filter-btn ${t === 'All' ? 'active' : ''}" data-theme="${t}">${t}</button>`).join('');
+      wrap.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => setQuoteFilter(b.dataset.theme)));
+      setQuoteFilter('All');
+    }
+
+    function renderJournal() {
+      document.getElementById('journalGrid').innerHTML = JOURNAL.map((j, i) => `
+        <button type="button" class="work-card" data-journal-idx="${i}">
+          <div class="meta-line">
+            <span>${j.topic}</span>
+            <span>${j.time}</span>
+          </div>
+          <h3 class="work-title">${j.title}</h3>
+          <p class="work-excerpt">${j.summary}</p>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-journal-idx]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const j = JOURNAL[Number(el.dataset.journalIdx)];
+          openDetailModal(`${j.topic} · ${j.time} read`, j.title, `
+            <p>${j.summary}</p>
+            <p>Full essay lives on the published journal route of your site. Connect this card directly to your CMS or markdown collection when deploying.</p>
+          `);
+        });
+      });
+    }
+
+    /* =====================================================================
+       MODALS & SEARCH (Zero bleed-through, Escape key support)
+       ===================================================================== */
+    const menuOverlay = document.getElementById('menuOverlay');
+    const searchOverlay = document.getElementById('searchOverlay');
+    const detailOverlay = document.getElementById('detailOverlay');
+    const searchInput = document.getElementById('searchInput');
+
+    function syncBodyLock() {
+      const anyOpen = menuOverlay.classList.contains('open') || searchOverlay.classList.contains('open') || detailOverlay.classList.contains('open');
+      document.body.classList.toggle('modal-open', anyOpen);
+    }
+
+    function closeAllOverlays() {
+      menuOverlay.classList.remove('open');
+      searchOverlay.classList.remove('open');
+      detailOverlay.classList.remove('open');
+      syncBodyLock();
+    }
+
+    function openDetailModal(meta, title, htmlBody) {
+      closeAllOverlays();
+      document.getElementById('detailMeta').textContent = meta;
+      document.getElementById('detailTitle').textContent = title;
+      document.getElementById('detailBody').innerHTML = htmlBody;
+      detailOverlay.classList.add('open');
+      syncBodyLock();
+    }
+
+    function openBrandModal(b) {
+      const projHtml = b.project
+        ? `<div class="card" style="background:var(--bg); margin-top:8px;">
+             <div class="meta-line"><span>Linked project</span><span style="color:var(--accent);">${b.progress}% · ${b.status}</span></div>
+             <div style="font-size:15px; font-weight:500; color:var(--text); margin-top:6px;">${b.project}</div>
+           </div>`
+        : '';
+      openDetailModal(`${b.sector} · ${b.status}`, b.name, `
+        <p style="font-size:16px; color:var(--text);">${b.tagline}</p>
+        <p>${b.story}</p>
+        ${projHtml}
+      `);
+    }
+
+    function openMediaKitModal() {
+      openDetailModal('Press & brand kit · 8 items', 'Media kit assets', `
+        <p>Approved assets listed on the live Media Kit page. Link these buttons to your actual CDN/Drive zip files before launch.</p>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+          ${MEDIA_KIT.map(m => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--border); border-radius:8px; background:var(--bg);">
+              <div>
+                <div style="font-size:14px; font-weight:500; color:var(--text);">${m.title}</div>
+                <div class="mono" style="font-size:12px; color:var(--text-muted);">${m.kind} · ${m.spec}</div>
+              </div>
+              <a href="mailto:shamimstr2314@gmail.com?subject=Request:%20${encodeURIComponent(m.title)}" class="btn btn-secondary btn-sm">Request</a>
+            </div>
+          `).join('')}
+        </div>
+      `);
+    }
+
+    document.getElementById('menuOpen').addEventListener('click', () => { closeAllOverlays(); menuOverlay.classList.add('open'); syncBodyLock(); });
+    document.getElementById('menuClose').addEventListener('click', closeAllOverlays);
+    document.querySelectorAll('#menuLinks a').forEach(a => a.addEventListener('click', closeAllOverlays));
+
+    const SEARCH_INDEX = [
+      ...BRANDS.map(b => ({ group: 'Brand', title: b.name, sub: b.sector, action: () => openBrandModal(b) })),
+      ...PROJECTS.map(p => ({ group: 'Project', title: p.title, sub: `${p.pct}% · ${p.status}`, href: '#metrics' })),
+      ...VISION_LAB.map(v => ({ group: 'Vision lab', title: v.title, sub: `${v.type} · ${v.status}`, href: '#vision-lab' })),
+      ...WORKS.map(w => ({ group: 'Literary', title: w.title, sub: `${w.type} · ${w.year}`, href: '#library' })),
+      ...JOURNAL.map(j => ({ group: 'Journal', title: j.title, sub: `${j.topic} · ${j.time}`, href: '#journal' })),
+      ...QUOTES.map(q => ({ group: 'Quote', title: q.text, sub: q.theme, action: () => { closeAllOverlays(); setQuoteFilter(q.theme); document.getElementById('quotesBlock').scrollIntoView({ behavior: 'smooth' }); } }))
+    ];
+
+    function renderSearch(query = '') {
+      const q = query.trim().toLowerCase();
+      const hits = q
+        ? SEARCH_INDEX.filter(i => i.title.toLowerCase().includes(q) || i.sub.toLowerCase().includes(q) || i.group.toLowerCase().includes(q)).slice(0, 14)
+        : SEARCH_INDEX.slice(0, 8);
+      const wrap = document.getElementById('searchResults');
+      if (!hits.length) {
+        wrap.innerHTML = `<div style="padding:24px; text-align:center; font-size:14px; color:var(--text-muted);">No matching items found</div>`;
+        return;
+      }
+      wrap.innerHTML = '';
+      hits.forEach((h) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'search-result';
+        btn.innerHTML = `
+          <div style="min-width:0;">
+            <div style="font-size:14px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${h.title}</div>
+            <div class="mono" style="font-size:12px; color:var(--text-muted);">${h.sub}</div>
+          </div>
+          <span class="tag-quiet">${h.group}</span>
+        `;
+        btn.addEventListener('click', () => {
+          closeAllOverlays();
+          if (h.action) h.action();
+          else if (h.href) document.querySelector(h.href).scrollIntoView({ behavior: 'smooth' });
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function openSearchModal() {
+      closeAllOverlays();
+      searchOverlay.classList.add('open');
+      syncBodyLock();
+      searchInput.value = '';
+      renderSearch('');
+      setTimeout(() => searchInput.focus(), 30);
+    }
+
+    document.getElementById('searchOpen').addEventListener('click', openSearchModal);
+    document.getElementById('footerSearch').addEventListener('click', openSearchModal);
+    document.getElementById('searchClose').addEventListener('click', closeAllOverlays);
+    document.getElementById('detailClose').addEventListener('click', closeAllOverlays);
+    document.getElementById('mediaKitOpen').addEventListener('click', openMediaKitModal);
+    document.getElementById('footerMediaKit').addEventListener('click', openMediaKitModal);
+    searchInput.addEventListener('input', (e) => renderSearch(e.target.value));
+
+    [searchOverlay, detailOverlay].forEach(ov => {
+      ov.addEventListener('click', (e) => { if (e.target === ov) closeAllOverlays(); });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === 'Escape') {
+        closeAllOverlays();
+      }
+    });
+
+    /* =====================================================================
+       CONTACT FORM (Client-side validation preview)
+       ===================================================================== */
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!e.target.checkValidity()) {
+        e.target.reportValidity();
+        return;
+      }
+      document.getElementById('formSuccess').classList.add('show');
+      e.target.reset();
+    });
+
+    /* =====================================================================
+       REPLAY & SCROLL REVEAL
+       ===================================================================== */
+    document.getElementById('replayCharts').addEventListener('click', () => {
+      renderProjectBars(true);
+      renderDonut(donutMode);
+      renderTrajectory();
+      renderQuoteRanks(true);
+      runCountUps();
+    });
+
+    // Safe reveal observer (immediately reveals above-the-fold & fallback timer)
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('in'));
+    }
+    setTimeout(() => revealEls.forEach(el => el.classList.add('in')), 1200);
+
+    // Scrollspy for active nav state (clears at top of hero)
+    const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-item'));
+    const navSections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    function updateActiveNav() {
+      const y = window.scrollY + 140;
+      let currentId = '';
+      navSections.forEach(sec => {
+        if (sec.offsetTop <= y) currentId = sec.id;
+      });
+      if (window.scrollY < 260) currentId = '';
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + currentId));
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    // Initialize everything
+    renderBrands();
+    renderAbout();
+    renderLab('all');
+    renderWorks('all');
+    initQuoteThemes();
+    renderJournal();
+    renderProjectBars(true);
+    renderDonut('all');
+    renderTrajectory();
+    renderQuoteRanks(true);
+    runCountUps();
+  </script>
+</body>
+</html>
